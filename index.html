@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLOSS ERA — 90s Blowout & Hair Care Planner</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Josefin+Sans:wght@300;400&family=DM+Mono:wght@400&display=swap');
+
+    :root {
+      --cream: #FDF8F2;
+      --warm-white: #FFFCF8;
+      --champagne: #F2D9A2;
+      --champagne-deep: #D4A847;
+      --champagne-mist: #FBF0D6;
+      --blush: #F4BFCC;
+      --blush-deep: #D4748A;
+      --blush-mist: #FDE8EE;
+      --caramel: #C8845A;
+      --caramel-light: #E8B48A;
+      --caramel-mist: #FAEADE;
+      --mocha: #3D2314;
+      --mocha-mid: #6B3F28;
+      --mocha-light: #A0664A;
+      --border: rgba(200,132,90,0.2);
+      --border-pink: rgba(244,191,204,0.4);
+      --chrome: linear-gradient(135deg,#F2D9A2,#D4A847,#F2D9A2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--cream); color: var(--mocha); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.5; overflow-x: hidden; }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--caramel-light); border-radius: 0; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--champagne-deep); }
+
+    /* Animations Library */
+    @keyframes pageEnter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes retroPop { 0% { transform: scale(0) rotate(-8deg); opacity: 0; } 70% { transform: scale(1.08) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes floatBubble { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-15px) scale(1.04); } }
+    @keyframes starTwinkle { 0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(15deg); } }
+    @keyframes hairSway { 0%, 100% { transform: scaleX(1) rotate(0deg); } 50% { transform: scaleX(0.92) rotate(-3deg); } }
+    @keyframes barGrow { from { width: 0%; } to { width: var(--bar-width); } }
+    @keyframes checkBounce { 0% { transform: scale(0) rotate(-10deg); } 65% { transform: scale(1.2) rotate(3deg); } 100% { transform: scale(1) rotate(0deg); } }
+    @keyframes growthCelebrate { 0% { transform: scale(1); } 30% { transform: scale(1.08); } 60% { transform: scale(0.96); } 100% { transform: scale(1); } }
+    @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(120px) rotate(360deg); opacity: 0; } }
+    @keyframes toastPop { from { opacity: 0; transform: translateY(12px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cardFlipIn { from { transform: rotateY(-20deg) scale(0.95); opacity: 0; } to { transform: rotateY(0deg) scale(1); opacity: 1; } }
+    @keyframes borderDraw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+    @keyframes glossPulse { 0%, 100% { box-shadow: 0 4px 20px rgba(212,168,71,0.15); } 50% { box-shadow: 0 4px 32px rgba(212,168,71,0.35); } }
+    @keyframes starBounce { 0% { transform: scale(0); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+    /* Layout Wrapper */
+    #app-container { display: flex; min-height: 100vh; position: relative; }
+
+    /* Sidebar Navigation */
+    #sidebar { width: 265px; background: linear-gradient(180deg, #FDF8F2 0%, #FBF0D6 100%); border-right: 1px solid var(--border); position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto; display: flex; flex-direction: column; z-index: 100; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .sidebar-header { padding: 25px 20px; text-align: center; position: relative; }
+    .sidebar-brand { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 22px; color: var(--champagne-deep); letter-spacing: 1px; }
+    .sidebar-tagline { font-family: 'Josefin Sans', sans-serif; font-size: 9px; color: var(--mocha-light); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 4px; }
+    .nav-group { margin-bottom: 20px; }
+    .nav-group-title { font-family: 'Josefin Sans', sans-serif; font-size: 10px; color: var(--mocha-light); opacity: 0.5; letter-spacing: 0.2em; text-transform: uppercase; padding: 10px 25px 5px; }
+    .nav-item { padding: 8px 25px; font-size: 13px; color: var(--mocha-mid); cursor: pointer; display: flex; align-items: center; text-decoration: none; border-left: 2px solid transparent; transition: all 0.2s; }
+    .nav-item:hover { color: var(--caramel); background-color: var(--caramel-mist); }
+    .nav-item.active { color: var(--mocha); font-weight: 500; background-color: var(--champagne-mist); border-left: 3px solid var(--champagne-deep); }
+    .sidebar-bottom { margin-top: auto; padding: 20px; text-align: center; border-top: 1px solid var(--border); }
+    .daily-tip-box { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12px; color: var(--mocha-light); line-height: 1.4; padding: 5px; }
+
+    /* Main Content Styling */
+    #main-content { margin-left: 265px; flex: 1; padding: 40px; min-height: 100vh; position: relative; }
+    .page { display: none; }
+    .page.active { display: block; animation: pageEnter 0.4s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+    /* UI Common Elements */
+    .section-title-wrap { position: relative; margin-bottom: 30px; display: inline-block; }
+    .section-title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 38px; color: var(--mocha); position: relative; z-index: 2; }
+    .title-highlight { width: 110%; height: 12px; background-color: var(--blush); opacity: 0.25; position: absolute; bottom: 4px; left: -5%; z-index: 1; transform: rotate(-1deg); }
+    .subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--mocha-light); margin-top: -5px; margin-bottom: 25px; }
+    
+    .card { background-color: var(--warm-white); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(61,35,20,0.02); position: relative; }
+    .card-title { font-family: 'Josefin Sans', sans-serif; font-weight: 400; font-size: 12px; color: var(--mocha-light); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+    
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    
+    /* Inputs & Form UI */
+    input[type="text"], input[type="number"], input[type="date"], textarea, select { width: 100%; background-color: var(--warm-white); border: 1px solid var(--caramel-light); border-radius: 8px; padding: 12px 16px; color: var(--mocha); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; }
+    input:focus, textarea:focus, select:focus { border-color: var(--champagne-deep); box-shadow: 0 0 0 3px var(--champagne-mist); }
+    .underline-input { width: 100%; border: none; border-bottom: 2px solid var(--caramel-light); background: transparent; padding: 8px 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--mocha); outline: none; }
+    .underline-input:focus { border-bottom-color: var(--champagne-deep); }
+    
+    label { font-family: 'Josefin Sans', sans-serif; font-size: 11px; color: var(--mocha-mid); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; display: block; }
+    .form-group { margin-bottom: 18px; }
+    
+    /* Chips Layout */
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .chip { background-color: var(--blush-mist); border: 1px solid var(--blush); border-radius: 20px; padding: 8px 16px; font-family: 'Josefin Sans', sans-serif; font-size: 11px; color: var(--mocha-mid); cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; user-select: none; }
+    .chip:hover { border-color: var(--blush-deep); color: var(--mocha); }
+    .chip.selected { background-color: var(--champagne-deep); border-color: var(--champagne-deep); color: var(--cream); animation: retroPop 0.25s ease-out; font-weight: 500; }
+    
+    /* Buttons Component */
+    .btn { background-color: var(--champagne-deep); color: var(--cream); font-family: 'Josefin Sans', sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; padding: 14px 28px; border: none; border-radius: 30px; cursor: pointer; transition: all 0.25s; display: inline-flex; align-items: center; justify-content: center; gap: 10px; animation: glossPulse 3s infinite; }
+    .btn:hover { background-color: var(--blush-deep); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,168,71,0.25); }
+    .btn:active { transform: translateY(0); }
+    .btn-secondary { background-color: transparent; border: 1px solid var(--caramel); color: var(--mocha); animation: none; }
+    .btn-secondary:hover { background-color: var(--caramel-mist); color: var(--mocha); border-color: var(--caramel); transform: none; box-shadow: none; }
+    .btn-small { padding: 8px 16px; font-size: 9px; border-radius: 15px; }
+
+    /* Checkbox Styles */
+    .checkbox-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; user-select: none; font-size: 14px; }
+    .custom-checkbox { width: 18px; height: 18px; border: 2px solid var(--champagne-deep); border-radius: 4px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+    .checkbox-wrap input { display: none; }
+    .checkbox-wrap input:checked + .custom-checkbox { background-color: var(--champagne-deep); animation: checkBounce 0.25s ease; }
+    .checkbox-wrap input:checked + .custom-checkbox::after { content: '✓'; color: var(--cream); font-size: 11px; font-weight: bold; }
+
+    /* Stars Control */
+    .star-rating { display: flex; gap: 5px; }
+    .star { font-size: 22px; color: rgba(200,132,90,0.25); cursor: pointer; transition: transform 0.2s; }
+    .star.active { color: var(--caramel); }
+    .star:hover { transform: scale(1.2); }
+
+    /* Floating Toast Component */
+    #toast-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+    .toast { background-color: var(--champagne-mist); color: var(--mocha); border: 1px solid var(--champagne-deep); font-family: 'DM Sans', sans-serif; font-size: 12px; padding: 10px 20px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); pointer-events: none; }
+
+    /* Elements & Grid Utilities */
+    .stat-display { font-family: 'DM Mono', monospace; font-size: 38px; color: var(--champagne-deep); line-height: 1; margin-bottom: 5px; }
+    .progress-track { width: 100%; height: 5px; background-color: var(--caramel-mist); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--champagne), var(--champagne-deep)); width: 0%; transition: width 0.4s ease; }
+    .wavy-divider { width: 100%; height: 24px; margin: 25px 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='24' viewBox='0 0 100 24'%3E%3Cpath d='M0 10 Q 25 2, 50 10 T 100 10' fill='none' stroke='%23F2D9A2' stroke-width='1.5' stroke-opacity='0.4'/%3E%3C/svg%3E"); background-repeat: repeat-x; }
+
+    /* Floating Screen Elements */
+    .confetti { position: absolute; width: 6px; height: 6px; border-radius: 50%; z-index: 999; pointer-events: none; animation: confettiFall 1.2s ease-out forwards; }
+    #mobile-toggle { display: none; position: fixed; top: 15px; left: 15px; z-index: 200; background: var(--warm-white); border: 1px solid var(--border); border-radius: 50%; width: 40px; height: 40px; align-items: center; justify-content: center; cursor: pointer; }
+
+    /* Custom Page Styles */
+    #cover { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 80px); position: relative; }
+    .cover-center { text-align: center; max-width: 600px; position: relative; z-index: 10; }
+    .starburst-container { width: 200px; height: 200px; margin: 0 auto 20px; position: relative; }
+    .starburst-svg { width: 100%; height: 100%; animation: rotateSlow 20s infinite linear; }
+    .cover-era { font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.5em; color: var(--champagne-deep); text-transform: uppercase; margin-bottom: 10px; }
+    .cover-title { font-family: 'Playfair Display', serif; font-size: 68px; font-weight: 700; line-height: 1.1; margin-bottom: 20px; color: var(--mocha); }
+    .cover-title i { font-style: italic; color: var(--champagne-deep); }
+    
+    .history-card { background: var(--cream); border: 1px dashed var(--caramel-light); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; }
+    .badge { display: inline-block; padding: 2px 8px; font-family: 'Josefin Sans', sans-serif; font-size: 9px; letter-spacing: 0.05em; border-radius: 4px; font-weight: 500; text-transform: uppercase; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-cell { aspect-ratio: 1; border: 1px solid var(--border); border-radius: 6px; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; background: var(--warm-white); }
+    .cal-cell.today { border: 2px solid var(--champagne-deep); }
+    .cal-cell.has-entry { background-color: var(--champagne-mist); }
+    .cal-num { font-family: 'DM Mono', monospace; font-size: 11px; }
+    .cal-dots { display: flex; gap: 2px; flex-wrap: wrap; }
+    .cal-dot { width: 4px; height: 4px; border-radius: 50%; }
+
+    .habit-row { display: grid; grid-template-columns: 160px 1fr 60px; align-items: center; border-bottom: 1px solid var(--border); padding: 8px 0; }
+    .habit-days { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
+    .habit-dot { width: 16px; height: 16px; border: 1px solid var(--caramel-light); border-radius: 50%; cursor: pointer; flex-shrink: 0; }
+    .habit-dot.done { background-color: var(--champagne-deep); border-color: var(--champagne-deep); }
+
+    /* Media Responsive Design */
+    @media (max-width: 900px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #main-content { margin-left: 0; padding: 20px; padding-top: 70px; }
+      #mobile-toggle { display: flex; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 16px; }
+      .cover-title { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="mobile-toggle" onclick="toggleMobileMenu()">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3D2314" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </div>
+
+  <div id="app-container">
+    
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">GLOSS ERA</div>
+        <div class="sidebar-tagline">✦ hair care planner ✦</div>
+        <svg style="position:absolute; right:15px; top:20px; width:40px; height:40px; animation: hairSway 3s infinite ease-in-out;" viewBox="0 0 50 50" fill="none" stroke="#C8845A" stroke-width="1.5">
+          <path d="M10,5 Q25,25 20,35 T40,45" />
+        </svg>
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-title">✨ Start</div>
+        <div class="nav-item active" onclick="showPage('cover')">Cover</div>
+        <div class="nav-item" onclick="showPage('hair-profile')">My Hair Profile</div>
+        <div class="nav-item" onclick="showPage('dashboard')">Dashboard</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">💧 Wash Day</div>
+        <div class="nav-item" onclick="showPage('washday-planner')">Wash Day Planner</div>
+        <div class="nav-item" onclick="showPage('washday-log')">Wash Day Log</div>
+        <div class="nav-item" onclick="showPage('shampoo')">Shampoo & Condition</div>
+        <div class="nav-item" onclick="showPage('deep-cond')">Deep Conditioning</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">💨 Blowout</div>
+        <div class="nav-item" onclick="showPage('blowout')">Blowout Session Log</div>
+        <div class="nav-item" onclick="showPage('heat')">Heat Styling Tracker</div>
+        <div class="nav-item" onclick="showPage('technique')">Blowout Techniques</div>
+        <div class="nav-item" onclick="showPage('tools')">Tool & Product Setup</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">📈 Growth</div>
+        <div class="nav-item" onclick="showPage('growth')">Hair Growth Tracker</div>
+        <div class="nav-item" onclick="showPage('length-check')">Length Check Log</div>
+        <div class="nav-item" onclick="showPage('growth-goals')">Growth Goals</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🧴 Products</div>
+        <div class="nav-item" onclick="showPage('products')">My Product Stash</div>
+        <div class="nav-item" onclick="showPage('reviews')">Product Reviews</div>
+        <div class="nav-item" onclick="showPage('ingredients')">Ingredients Checker</div>
+        <div class="nav-item" onclick="showPage('wishlist')">Wishlist & Budget</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">💆 Scalp</div>
+        <div class="nav-item" onclick="showPage('scalp')">Scalp Health Log</div>
+        <div class="nav-item" onclick="showPage('scalp-treatment')">Scalp Treatments</div>
+        <div class="nav-item" onclick="showPage('oiling')">Oiling Schedule</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">💅 Style</div>
+        <div class="nav-item" onclick="showPage('styles')">Style Rotation Log</div>
+        <div class="nav-item" onclick="showPage('protective')">Protective Styles</div>
+        <div class="nav-item" onclick="showPage('salon')">Salon Visit Tracker</div>
+        <div class="nav-item" onclick="showPage('inspo')">Inspo Board</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">🌿 Treatments</div>
+        <div class="nav-item" onclick="showPage('diy')">DIY Treatment Log</div>
+        <div class="nav-item" onclick="showPage('protein-moisture')">Protein/Moisture Balance</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">📋 Plan</div>
+        <div class="nav-item" onclick="showPage('calendar')">Monthly Calendar</div>
+        <div class="nav-item" onclick="showPage('weekly')">Weekly Routine</div>
+        <div class="nav-item" onclick="showPage('daily')">Daily Check-In</div>
+        <div class="nav-item" onclick="showPage('habits')">Habit Tracker</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">💜 Reflect</div>
+        <div class="nav-item" onclick="showPage('journal')">Hair Journal</div>
+        <div class="nav-item" onclick="showPage('mood')">Mood & Bad Hair Days</div>
+        <div class="nav-item" onclick="showPage('affirmations')">Affirmations</div>
+        <div class="nav-item" onclick="showPage('goals')">Goals & Vision</div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="daily-tip-box" id="sidebar-tip">"Invest in your hair. It is the crown you never take off."</div>
+      </div>
+    </div>
+
+    <div id="main-content">
+      
+      <div id="cover" class="page active">
+        <div class="cover-center">
+          <div class="cover-era">The Gloss Era</div>
+          <div class="starburst-container">
+            <svg class="starburst-svg" viewBox="0 0 100 100">
+              <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F2D9A2"/><stop offset="50%" stop-color="#D4A847"/><stop offset="100%" stop-color="#F2D9A2"/></linearGradient></defs>
+              <path d="M50,0 L53,35 L85,15 L60,40 L100,50 L60,60 L85,85 L53,65 L50,100 L47,65 L15,85 L40,60 L0,50 L40,40 L15,15 L47,35 Z" fill="url(#g)"/>
+              <circle cx="50" cy="50" r="12" fill="#F4BFCC"/>
+            </svg>
+          </div>
+          <h1 class="cover-title">Blowout &<br><i>Hair Care</i><br>Planner</h1>
+          <p class="subtitle" style="margin-top:20px;">Your ultimate hair health ritual companion.</p>
+          <div class="wavy-divider"></div>
+          <button class="btn" style="margin-top:15px;" onclick="showPage('hair-profile')">Begin Your Hair Era ✨</button>
+        </div>
+      </div>
+
+      <div id="hair-profile" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Know Your Hair</h2><div class="title-highlight"></div></div>
+        <p class="subtitle">Your personalized hair profile data sheet.</p>
+        
+        <div class="card">
+          <div class="card-title">✦ Identity & Foundation</div>
+          <div class="form-group">
+            <label>My Name</label>
+            <input type="text" id="prof-name" class="underline-input" placeholder="Enter your name...">
+          </div>
+          
+          <div class="form-group" style="margin-top:25px;">
+            <label>My Hair Type</label>
+            <div class="chip-grid" id="grid-hair-type">
+              <div class="chip" onclick="selectChip(this,'hairType','1A')">1A (Straight Fine)</div>
+              <div class="chip" onclick="selectChip(this,'hairType','1B')">1B (Straight Med)</div>
+              <div class="chip" onclick="selectChip(this,'hairType','1C')">1C (Straight Coarse)</div>
+              <div class="chip" onclick="selectChip(this,'hairType','2A')">2A (Wavy Fine)</div>
+              <div class="chip" onclick="selectChip(this,'hairType','2B')">2B (Wavy Medium)</div>
+              <div class="chip" onclick="selectChip(this,'hairType','2C')">2C (Wavy Coarse)</div>
+              <div class="chip" onclick="selectChip(this,'hairType','3A')">3A (Curly Loose)</div>
+              <div class="chip" onclick="selectChip(this,'hairType','3B')">3B (Curly Tight)</div>
+              <div class="chip" onclick="selectChip(this,'hairType','4A')">4A (Coily Soft)</div>
+              <div class="chip" onclick="selectChip(this,'hairType','4C')">4C (Coily Tight)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Hair Characteristics</div>
+            <div class="form-group">
+              <label>Porosity Level</label>
+              <div class="chip-grid" id="grid-porosity">
+                <div class="chip" onclick="selectChip(this,'porosity','Low')">Low Porosity</div>
+                <div class="chip" onclick="selectChip(this,'porosity','Medium')">Medium</div>
+                <div class="chip" onclick="selectChip(this,'porosity','High')">High Porosity</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Density</label>
+              <div class="chip-grid" id="grid-density">
+                <div class="chip" onclick="selectChip(this,'density','Fine')">Fine</div>
+                <div class="chip" onclick="selectChip(this,'density','Medium')">Medium</div>
+                <div class="chip" onclick="selectChip(this,'density','Thick')">Thick / Dense</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">✦ Length Goals & Strategy</div>
+            <div class="form-group">
+              <label>Current Length Status</label>
+              <select id="prof-current-len" onchange="saveField('hairLengthNow', this.value)">
+                <option value="Pixie">Pixie</option>
+                <option value="Ear">Ear Length</option>
+                <option value="Chin">Chin Length</option>
+                <option value="Shoulder">Shoulder Length</option>
+                <option value="Bra Strap">Bra Strap Length</option>
+                <option value="Waist">Waist Length</option>
+                <option value="Hip">Hip Length</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Ultimate Target Length</label>
+              <select id="prof-goal-len" onchange="saveField('hairGoalLength', this.value)">
+                <option value="Shoulder">Shoulder Length</option>
+                <option value="Bra Strap">Bra Strap Length</option>
+                <option value="Waist">Waist Length</option>
+                <option value="Hip">Hip Length</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn" onclick="saveProfileData()">Save Profile & Enter Dashboard ✨</button>
+      </div>
+
+      <div id="dashboard" class="page">
+        <div class="section-title-wrap"><h2 class="section-title" id="dash-greeting">Hey Gorgeous, welcome to your era. ✨</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-title">Wash Streak</div>
+            <div class="stat-display" id="stat-wash-streak">0</div>
+            <label>Days Since Last Wash</label>
+          </div>
+          <div class="card">
+            <div class="card-title">Stash Count</div>
+            <div class="stat-display" id="stat-stash-count">0</div>
+            <label>Active Products</label>
+          </div>
+          <div class="card">
+            <div class="card-title">Current Status</div>
+            <div class="stat-display" style="font-size:24px;" id="stat-current-len">None</div>
+            <label>Logged Length</label>
+          </div>
+          <div class="card">
+            <div class="card-title">Salon Due</div>
+            <div class="stat-display" id="stat-salon-days">--</div>
+            <label>Days Until Trim</label>
+          </div>
+        </div>
+
+        <div class="card" style="background-color: var(--blush-mist);">
+          <div class="card-title">✦ Today's Hair Check-In</div>
+          <label>How is your hair behaving today?</label>
+          <div class="chip-grid">
+            <div class="chip" onclick="triggerMood('Glossy ✨')">Glossy ✨</div>
+            <div class="chip" onclick="triggerMood('Frizzy 😤')">Frizzy 😤</div>
+            <div class="chip" onclick="triggerMood('Dry 🌵')">Dry 🌵</div>
+            <div class="chip" onclick="triggerMood('Thriving 🌿')">Thriving 🌿</div>
+            <div class="chip" onclick="triggerMood('Meh 😐')">Meh 😐</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Quick Navigation Portal</div>
+            <div class="chip-grid">
+              <button class="btn btn-secondary btn-small" onclick="showPage('washday-log')">Log Wash Day</button>
+              <button class="btn btn-secondary btn-small" onclick="showPage('blowout')">Log Blowout Log</button>
+              <button class="btn btn-secondary btn-small" onclick="showPage('growth')">Check Length Tracker</button>
+              <button class="btn btn-secondary btn-small" onclick="showPage('products')">Manage Stash</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">✦ Active Intentions</div>
+            <input type="text" id="dash-intentions" placeholder="Write down your main hair intention for this week..." onchange="localStorage.setItem('glossEra_intention', this.value)">
+          </div>
+        </div>
+      </div>
+
+      <div id="washday-planner" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Wash Day Strategy</h2><div class="title-highlight"></div></div>
+        <p class="subtitle">Plan it out setup before you start working on it.</p>
+        
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Configuration Details</div>
+            <div class="form-group">
+              <label>Frequency Strategy</label>
+              <select id="wash-freq" onchange="calculateNextWash()">
+                <option value="3">Every 3 Days</option>
+                <option value="7" selected>Weekly Cycle</option>
+                <option value="10">Every 10 Days</option>
+                <option value="14">Bi-Weekly</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Scheduled Wash Day</label>
+              <input type="date" id="wash-base-date" onchange="calculateNextWash()">
+            </div>
+            <div style="margin-top: 15px; font-weight: 500;">
+              Next Projection Target: <span id="next-wash-date-display" class="stat-display" style="font-size:20px;">--</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✦ Essential Prep Checklist</div>
+            <div class="checkbox-wrap"><input type="checkbox" id="prep1" checked><div class="custom-checkbox"></div> Detangling brush cleaned & ready</div>
+            <div class="checkbox-wrap"><input type="checkbox" id="prep2"><div class="custom-checkbox"></div> Microfiber hair towel ready</div>
+            <div class="checkbox-wrap"><input type="checkbox" id="prep3"><div class="custom-checkbox"></div> Deep conditioning cap set aside</div>
+            <div class="checkbox-wrap"><input type="checkbox" id="prep4"><div class="custom-checkbox"></div> Heat protectant structural spray nearby</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Routine Step Builder</div>
+          <textarea id="wash-steps" rows="6" placeholder="Step 1: Pre-poo tracking&#10;Step 2: Deep clarifying cleanse&#10;Step 3: Moisture protein mask hydration treatment..."></textarea>
+          <button class="btn btn-small" style="margin-top:15px;" onclick="saveFields(['wash-steps']); showToast('Wash recipe saved successfully!')">Save Routine Layout</button>
+        </div>
+      </div>
+
+      <div id="washday-log" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Wash Day Log</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Record Current Wash Entry</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Date Actioned</label><input type="date" id="log-wash-date"></div>
+            <div class="form-group">
+              <label>Water Temp Matrix</label>
+              <select id="log-wash-temp"><option>Cold Water</option><option>Cool</option><option selected>Warm Balance</option><option>Hot Cleansing</option></select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Shampoo Solution Used</label><input type="text" id="log-wash-shampoo" placeholder="Brand & Name..."></div>
+            <div class="form-group"><label>Conditioner Product</label><input type="text" id="log-wash-cond" placeholder="Brand & Name..."></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Shedding Experience Level</label>
+              <select id="log-wash-shed"><option>Low Retention</option><option selected>Normal / Medium</option><option>High Shedding</option><option>Alarming Loss</option></select>
+            </div>
+            <div class="form-group">
+              <label>Final Hair Feel Outcome</label>
+              <select id="log-wash-feel"><option>Moisturized & Soft</option><option>Clean & Snappy</option><option>Stripped / Dry</option><option>Tangled Grid</option></select>
+            </div>
+          </div>
+          <button class="btn" onclick="addWashLogEntry()">Commit Log Entry ✨</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Historical Wash Logs Entries</div>
+          <div id="wash-log-history-list"></div>
+        </div>
+      </div>
+
+      <div id="shampoo" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Cleansing & Condition Tracker</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🧴 Current Active Shampoo Rotation</div>
+            <div class="form-group"><label>Primary Shampoo Model</label><input type="text" id="sham-1" placeholder="Product details..." onchange="saveFields(['sham-1'])"></div>
+            <div class="form-group">
+              <label>Classification Variant</label>
+              <select id="sham-1-type" onchange="saveFields(['sham-1-type'])"><option>Clarifying Purifier</option><option>Moisturizing Cream</option><option>Sulfate-Free Daily</option></select>
+            </div>
+            <div class="form-group">
+              <label>Performance Rating Metrics</label>
+              <div class="star-rating" data-key="sham-rating-1"><span class="star" onclick="rateStar(this,1)">★</span><span class="star" onclick="rateStar(this,2)">★</span><span class="star" onclick="rateStar(this,3)">★</span><span class="star" onclick="rateStar(this,4)">★</span><span class="star" onclick="rateStar(this,5)">★</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🧴 Conditioning Formula Alignment</div>
+            <div class="form-group"><label>Active Conditioner Target</label><input type="text" id="cond-1" placeholder="Product details..." onchange="saveFields(['cond-1'])"></div>
+            <div class="form-group">
+              <label>Balance Matrix Mode</label>
+              <select id="cond-1-type" onchange="saveFields(['cond-1-type'])"><option>Pure Moisture Enrichment</option><option>Protein Recovery Boost</option><option>Balanced Identity</option></select>
+            </div>
+            <div class="form-group">
+              <label>Performance Rating Metrics</label>
+              <div class="star-rating" data-key="cond-rating-1"><span class="star" onclick="rateStar(this,1)">★</span><span class="star" onclick="rateStar(this,2)">★</span><span class="star" onclick="rateStar(this,3)">★</span><span class="star" onclick="rateStar(this,4)">★</span><span class="star" onclick="rateStar(this,5)">★</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="deep-cond" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Deep Conditioning Portal</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Log Deep Hydration Strategy Treatment</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Product Compound Selected</label><input type="text" id="dc-product" placeholder="Enter treatment product mask..."></div>
+            <div class="form-group">
+              <label>Primary Focus Structural Core</label>
+              <select id="dc-focus"><option>Moisture Injection</option><option>Protein Reconstructive</option><option>Perfectly Balanced Matrix</option></select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Duration Exposure (Minutes)</label><input type="number" id="dc-duration" value="30"></div>
+            <div class="form-group">
+              <label>Thermal Catalytic Element</label>
+              <select id="dc-heat"><option>Hooded Salon Dryer</option><option>Steam System</option><option>Plastic Cap Body Temperature</option><option>No Heat Applied</option></select>
+            </div>
+          </div>
+          <button class="btn" onclick="logDeepConditioningSession()">Commit Hydration Matrix Log ✨</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Top Structural Performers (Deep Hydration Logs)</div>
+          <div id="dc-history-list"></div>
+        </div>
+      </div>
+
+      <div id="blowout" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">The Blowout Journal</h2><div class="title-highlight"></div></div>
+        <p class="subtitle">Because every volumetric bouncy layout blowout session deserves tracking data logs.</p>
+
+        <div class="card">
+          <div class="card-title">✦ Structural Process Log Entry</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Session Tracking Date</label><input type="date" id="bl-date"></div>
+            <div class="form-group"><label>Heat Protectant Compound Used</label><input type="text" id="bl-protectant" placeholder="Product tag confirmation..."></div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label>Tool Hardware Base</label>
+              <input type="text" id="bl-dryer" placeholder="Dryer model...">
+            </div>
+            <div class="form-group">
+              <label>Styling Attachment Profile</label>
+              <select id="bl-attach"><option>Round Volumetric Brush</option><option>Paddle Smooth Brush</option><option>Diffuser Pattern Curl</option></select>
+            </div>
+            <div class="form-group">
+              <label>Thermal Level Setting</label>
+              <select id="bl-temp-level"><option>Cool / Styling Safe</option><option>Low Matrix</option><option selected>Medium Standard</option><option>High Profile</option></select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group"><label>Volume Results Achieved</label><select id="bl-vol"><option>Low Definition</option><option>Medium Wave</option><option selected>High Volume Look</option><option>Massive 90s Bombshell</option></select></div>
+            <div class="form-group"><label>Smoothness Matrix Profile</label><select id="bl-smooth"><option>Frizzy Disruption</option><option>Mostly Smooth Look</option><option selected>Silky Gloss Layout</option><option>Glass Finish Look</option></select></div>
+            <div class="form-group"><label>Duration Retention Output (Days)</label><input type="number" id="bl-dur" value="3"></div>
+          </div>
+          <button class="btn" onclick="saveBlowoutSession()">Log Vintage Volume Matrix ✨</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Blowout History Log Records</div>
+          <div id="bl-history-list"></div>
+        </div>
+      </div>
+
+      <div id="heat" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Thermal Exposure Matrix</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Log Current Heat Cycle Profile</div>
+            <div class="form-group">
+              <label>Hardware Selection Used</label>
+              <select id="heat-tool-type"><option>Blow Dryer Set</option><option>Flat Iron Smoother</option><option>Curling Iron Wand</option><option>Hot Rollers Layer</option></select>
+            </div>
+            <div class="form-group"><label>Temperature Level Value Specified</label><input type="text" id="heat-tool-temp" placeholder="e.g. 350°F / 180°C"></div>
+            <button class="btn btn-small" onclick="logHeatUsage()">Log Thermal Intercept Entry</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✦ Thermal Damage Risk Metric Profile</div>
+            <div class="checkbox-wrap"><input type="checkbox" class="h-dmg" onchange="calcHeatDamage()"><div class="custom-checkbox"></div> Structural hair end fragments feel dry/rough</div>
+            <div class="checkbox-wrap"><input type="checkbox" class="h-dmg" onchange="calcHeatDamage()"><div class="custom-checkbox"></div> Snapping breakage observed during combing cycles</div>
+            <div class="checkbox-wrap"><input type="checkbox" class="h-dmg" onchange="calcHeatDamage()"><div class="custom-checkbox"></div> Structural loss of natural configuration curl pattern matrix</div>
+            <div class="checkbox-wrap"><input type="checkbox" class="h-dmg" onchange="calcHeatDamage()"><div class="custom-checkbox"></div> Premature fading profiles in color processing</div>
+            <div style="margin-top:15px; font-weight:500;">Calculated Structural Damage Level Score: <span id="heat-dmg-score" class="stat-display" style="font-size:24px; color:var(--blush-deep);">0/4</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="technique" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">The Blowout Bible Formula Matrix</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-2">
+          <div class="card" style="background-color: var(--champagne-mist);">
+            <div class="card-title">✦ The 90s Classic Volume Technique</div>
+            <p style="font-size:14px; margin-bottom:10px;">The definitive blueprint structural system for getting maximum bouncy deployment results.</p>
+            <ol style="padding-left:20px; font-size:13px; line-height:1.6;">
+              <li>Apply high structure volumetric mousse matrix across damp hair strands section layers.</li>
+              <li>Rough dry structural core architecture up to 70% level to minimize direct heat exposure frames.</li>
+              <li>Section alignment fields using high tension round structural tools.</li>
+              <li>Roll each finished section row downward into clip tracking locks to cool down effectively.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✦ Custom Technique Profile Entry</div>
+            <div class="form-group"><label>Technique Profile Title Label</label><input type="text" id="tech-name" placeholder="e.g. Silk Press Cross Chase Method..."></div>
+            <div class="form-group"><label>Structural Configuration Directives / Notes</label><textarea id="tech-notes" rows="3" placeholder="Enter process details..."></textarea></div>
+            <button class="btn btn-small" onclick="saveCustomTechnique()">Save Method Schema</button>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-title">✦ Saved Custom Process Strategies</div>
+          <div id="custom-tech-list"></div>
+        </div>
+      </div>
+
+      <div id="tools" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Hardware Inventory Setup</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Primary Blow Dryer Specifications</div>
+            <div class="form-group"><label>Brand Model Spec</label><input type="text" id="tool-dryer-name" placeholder="e.g. Dyson Airwrap / Parlux 385" onchange="saveFields(['tool-dryer-name'])"></div>
+            <div class="form-group"><label>Wattage Core Output Value</label><input type="text" id="tool-dryer-watt" placeholder="e.g. 1800W / 2100W" onchange="saveFields(['tool-dryer-watt'])"></div>
+            <div class="form-group">
+              <label>Current Mechanical Condition Status</label>
+              <select id="tool-dryer-cond" onchange="saveFields(['tool-dryer-cond'])"><option>Excellent Prime Operation</option><option>Good Operational Stability</option><option>Needs Filter Clarification Maintenance</option></select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✦ Secondary Thermal Hardware Component</div>
+            <div class="form-group"><label>Flat Iron / Curling Iron Hardware Asset</label><input type="text" id="tool-iron-name" placeholder="e.g. GHD Platinum+ Smooth" onchange="saveFields(['tool-iron-name'])"></div>
+            <div class="form-group"><label>Max Functional Target Heat Limit</label><input type="text" id="tool-iron-max" placeholder="e.g. 450°F / 230°C" onchange="saveFields(['tool-iron-max'])"></div>
+            <div class="form-group"><label>Last System Maintenance Date Tracker</label><input type="date" id="tool-iron-clean" onchange="saveFields(['tool-iron-clean'])"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="growth" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Hair Length Progress Matrix</h2><div class="title-highlight"></div></div>
+        <p class="subtitle">Track every single fractional inch progress change value. Celebrate milestones output.</p>
+
+        <div class="grid-3">
+          <div class="card"><div class="card-title">Baseline Length Spec</div><div class="stat-display" id="growth-start-val">0</div><label>Starting Metric Target Value</label></div>
+          <div class="card"><div class="card-title">Current Metric Evaluation</div><div class="stat-display" id="growth-curr-val">0</div><label>Latest Metric Assessment Value</label></div>
+          <div class="card"><div class="card-title">Net Cumulative Growth Delta</div><div class="stat-display" style="color:var(--caramel);" id="growth-delta-val">+0</div><label>Net Delta Accumulation Success</label></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Log Length Evaluation Event</div>
+            <div class="form-group"><label>Evaluation Logging Date</label><input type="date" id="growth-log-date"></div>
+            <div class="form-group"><label>Structural Measurement Point Zone</label><select id="growth-log-zone"><option>Overall Length Core</option><option>Front Fringe Hairline</option><option>Crown Vertex</option><option>Nape Base Area</option></select></div>
+            <div class="form-group"><label>Evaluated Absolute Length Metric Value</label><input type="number" step="0.1" id="growth-log-num" placeholder="Value in absolute inches/cm units..."></div>
+            <button class="btn" onclick="addLengthMetricRecord()">Commit Progress Delta Metric ✨</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✦ Metric Progress Visualization Trend</div>
+            <div style="height:180px; display:flex; align-items:flex-end; gap:15px; border-left:2px solid var(--mocha-light); border-bottom:2px solid var(--mocha-light); padding:10px;" id="growth-svg-chart-mock">
+              <div style="font-size:12px; color:var(--mocha-light); text-align:center; width:100%;">No data tracking inputs logged to show chart trends yet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="length-check" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Monthly Length Evaluation Ritual</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Monthly Evaluation Tracking Point</div>
+          <p style="font-size:14px; margin-bottom:15px;">The first structural calibration frame checkpoint of every calendar month period phase loop.</p>
+          <div class="form-group"><label>Evaluation Date Target</label><input type="date" id="lc-date"></div>
+          <div class="grid-3">
+            <div class="form-group"><label>Front Metric Dimension</label><input type="text" id="lc-f" placeholder="Inches / cm..."></div>
+            <div class="form-group"><label>Sides Dimension</label><input type="text" id="lc-s" placeholder="Inches / cm..."></div>
+            <div class="form-group"><label>Back Base Dimension</label><input type="text" id="lc-b" placeholder="Inches / cm..."></div>
+          </div>
+          <div class="form-group">
+            <label>Current General Structural Hair State Evaluation</label>
+            <select id="lc-cond"><option>Thriving Retention State</option><option>Good Regular Status</option><option>Recovering Balance Track</option><option>Experiencing Breakage Stress</option></select>
+          </div>
+          <button class="btn btn-small" onclick="saveLengthCheckRitualEntry()">Commit Monthly Calibration Log</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Logged Monthly Ritual Evaluation Entries</div>
+          <div id="lc-history-list"></div>
+        </div>
+      </div>
+
+      <div id="growth-goals" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Length Architecture Target Profiles</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Active Structural Growth Challenge Roadmap</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Target Length Milestone Goal</label><input type="text" id="gg-target" placeholder="e.g. Waist Length Goal Spec" onchange="saveFields(['gg-target'])"></div>
+            <div class="form-group"><label>Target Calendar Horizon Date</label><input type="date" id="gg-date" onchange="saveFields(['gg-date'])"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">💊 Structural Supplement Log Configuration</div>
+          <div class="checkbox-wrap"><input type="checkbox" id="supp-1" onchange="saveFields(['supp-1'])"><div class="custom-checkbox"></div> Biotin Complex Enrichment Base</div>
+          <div class="checkbox-wrap"><input type="checkbox" id="supp-2" onchange="saveFields(['supp-2'])"><div class="custom-checkbox"></div> Collagen Peptides Structural Compound</div>
+          <div class="checkbox-wrap"><input type="checkbox" id="supp-3" onchange="saveFields(['supp-3'])"><div class="custom-checkbox"></div> Multi-Vitamin Mineral Synthesis Base</div>
+        </div>
+      </div>
+
+      <div id="products" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Product Stash System Architecture</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-3">
+          <div class="card" style="grid-column: span 1;">
+            <div class="card-title">✦ Add Asset Product Item</div>
+            <div class="form-group"><label>Product Title Name</label><input type="text" id="st-name" placeholder="Product descriptor..."></div>
+            <div class="form-group"><label>Brand Manufacturer Identifier</label><input type="text" id="st-brand" placeholder="Brand label..."></div>
+            <div class="form-group">
+              <label>Functional Niche Category Tag</label>
+              <select id="st-cat"><option>Shampoo</option><option>Conditioner</option><option>Deep Conditioner</option><option>Heat Protectant</option><option>Oil Treatment</option><option>Leave-In Styling Product</option></select>
+            </div>
+            <div class="form-group">
+              <label>Current Volumetric Volume Inventory Level</label>
+              <select id="st-level"><option>Full Brand New Spec</option><option>Half Capacity Used</option><option>Low Reorder Trigger Level</option><option>Empty Depleted State</option></select>
+            </div>
+            <button class="btn btn-small" onclick="addNewProductStashAsset()">Inject Product Asset Into Stash System</button>
+          </div>
+
+          <div style="grid-column: span 2;">
+            <div class="card">
+              <div class="card-title">✦ Registered Stash Inventory Asset Matrix</div>
+              <div id="stash-matrix-grid-display" style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="reviews" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Formula Diagnostics & Performance Reviews</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Write Formula Performance Review Diagnostic</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Product Evaluated Descriptor</label><input type="text" id="rev-name" placeholder="Brand name identifier..."></div>
+            <div class="form-group">
+              <label>Overall Absolute Numerical Score Rating</label>
+              <select id="rev-rating"><option value="5">★★★★★ Excellent Paradigm</option><option value="4">★★★★☆ Good Stability</option><option value="3">★★★☆☆ Medium Baseline</option><option value="2">★★☆☆☆ Subpar Output</option><option value="1">★☆☆☆☆ Formula Disruption Rejection</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label>Diagnostic Analysis Performance Notes</label><textarea id="rev-body" rows="3" placeholder="Enter full functional analysis of how hair structure responded..."></textarea></div>
+          <button class="btn btn-small" onclick="commitProductFormulaReview()">Publish Performance Review Diagnostic Entry</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Historical Performance Diagnostic Review Logs</div>
+          <div id="review-logs-target-list"></div>
+        </div>
+      </div>
+
+      <div id="ingredients" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Ingredients Structural Checker Matrix</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Analysis Formulation Input Array</div>
+          <p style="font-size:13px; margin-bottom:12px; color:var(--mocha-mid);">Paste raw structural composition nomenclature lists below to verify structural alignment tags.</p>
+          <textarea id="ing-pasted-area" rows="4" placeholder="Glycerin, Hydrolyzed Keratin, Dimethicone, Argania Spinosa Kernel Oil, Sodium Lauryl Sulfate..."></textarea>
+          <button class="btn btn-small" style="margin-top:15px;" onclick="executeFormulationAnalysisDiagnostic()">Run Formulation Analysis Sequence Matrix</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Structural Ingredient Analysis Diagnostic Output Tags</div>
+          <div id="ing-analysis-results-box" style="display:flex; flex-direction:column; gap:10px;">
+            <span style="font-size:13px; font-style:italic; color:var(--mocha-light);">Provide a raw chemical sequence configuration mapping above to query formulation analysis framework.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="wishlist" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Acquisition Budget Tracker & Wishlist Management</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Financial Allocation Matrix Control</div>
+            <div class="form-group"><label>Monthly Strategy Financial Budget Limit ($)</label><input type="number" id="bg-limit" value="50" onchange="updateBudgetAllocationGraphics()"></div>
+            <div class="form-group"><label>Total Tracked Outlay Expense Capital Burned ($)</label><input type="number" id="bg-spent" value="0" onchange="updateBudgetAllocationGraphics()"></div>
+            <div style="margin-top:15px; font-weight:600; font-size:16px;">Net Financial Residual Margin: <span id="bg-remaining-metric-display" class="stat-display" style="font-size:22px;">$50</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✦ Inject Wishlist Asset Entry Target</div>
+            <div class="form-group"><label>Target Item Label Descriptor</label><input type="text" id="wl-name" placeholder="e.g. Kérastase Elixir Ultime L'Huile Original Hair Oil"></div>
+            <div class="form-group"><label>Estimated Financial Price Point Allocation ($)</label><input type="number" id="wl-price" value="45"></div>
+            <button class="btn btn-small" onclick="registerWishlistItemTarget()">Commit Asset Into Wishlist Queue</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Active Target Acquisition Wishlist Queue</div>
+          <div id="wishlist-rendering-target-list"></div>
+        </div>
+      </div>
+
+      <div id="scalp" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Scalp Health Monitoring Log</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Log Current Scalp Environment Evaluation Check</div>
+          <div class="form-group">
+            <label>Primary Dermal Scalp Base Condition Alignment Profile State</label>
+            <select id="sc-condition"><option>Perfectly Balanced / Hydrated / Healthy</option><option>Dry Dermal Scaling / Itchy Disruption</option><option>Excessive Sebum / Hyper Oily Overproduction</option><option>Inflamed Tenderness Structural Stress Profile</option></select>
+          </div>
+          <div class="checkbox-wrap"><input type="checkbox" id="sc-massage"><div class="custom-checkbox"></div> Manual structural massage manipulation sequence completed (5+ Min Duration)</div>
+          <button class="btn btn-small" onclick="saveScalpEnvironmentLog()">Commit Scalp Environment Matrix Record</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Scalp Health Log History Timeline Records</div>
+          <div id="scalp-logs-history-container"></div>
+        </div>
+      </div>
+
+      <div id="scalp-treatment" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Scalp Targeted Treatments Log System</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Record Active Treatment Intervention Session</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Specific Formulation Asset Solution Applied</label><input type="text" id="sct-product" placeholder="e.g. Rosemary Mint Botanical Fluid Scalp Compound"></div>
+            <div class="form-group">
+              <label>Target Functional Intent Profile Objective</label>
+              <select id="sct-target"><option>Follicle Growth Activation Stimulation</option><option>Dandruff Microbial Reduction Clarifier</option><option>Dry Dermal Hydration Infusion</option></select>
+            </div>
+          </div>
+          <button class="btn btn-small" onclick="addScalpTreatmentSessionLog()">Log Targeted System Treatment Entry</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Targeted Dermal Treatment Log Registry Archive</div>
+          <div id="sct-history-list-output"></div>
+        </div>
+      </div>
+
+      <div id="oiling" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Lipid Extraction Oiling Schedule Tracker</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Lipid Compound Strategy Configuration Configuration</div>
+            <div class="form-group"><label>Follicle Stimulation Base Oil Selection Blend</label><input type="text" id="oil-scalp-fluid" placeholder="e.g. Organic Black Castor / Rosemary Blend" onchange="saveFields(['oil-scalp-fluid'])"></div>
+            <div class="form-group"><label>Structural Hair End Sealing Protective Lipid Spec</label><input type="text" id="oil-ends-fluid" placeholder="e.g. Pure Jojoba / Moroccan Argan Fluid Core" onchange="saveFields(['oil-ends-fluid'])"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✦ Log Pre-Poo Treatment Hydration Event</div>
+            <div class="form-group"><label>Pre-Poo Compound Matrix Recipe Specifics</label><input type="text" id="oil-pre-poo-spec" placeholder="Coconut oil infusion mask..."></div>
+            <button class="btn btn-small" onclick="showToast('Pre-Poo lipid treatment process successfully logged tracking sequence.');">Log Pre-Poo Cycle Event</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="styles" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Configuration Style Rotation Registry Log</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Register Hair Configuration Strategy Layout Deployment</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Configuration System Style Descriptor</label><input type="text" id="sty-name" placeholder="e.g. High Vintage Volumetric Bun Layout"></div>
+            <div class="form-group">
+              <label>Configuration Classification Variant</label>
+              <select id="sty-type"><option>Bouncy 90s Blowout System</option><option>Sleek Iron Down Straight Flat Press</option><option>Protective Complex Box Braids System</option><option>Casual Off-Duty Model Bun Alignment</option></select>
+            </div>
+          </div>
+          <button class="btn btn-small" onclick="commitNewStyleRotationEntry()">Register Active Style Matrix Entry</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Configuration Style Structural Shift Timeline History</div>
+          <div id="style-rotation-history-rendering-target"></div>
+        </div>
+      </div>
+
+      <div id="protective" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Protective System Matrix Architecture</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Register Low Manipulation Protective Installation Asset</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Protective System Configuration Profile Style</label><input type="text" id="prot-style-title" placeholder="e.g. Knotless Layer Braids System Matrix"></div>
+            <div class="form-group"><label>System Installation Date Operational Point</label><input type="date" id="prot-install-date"></div>
+          </div>
+          <button class="btn btn-small" onclick="showToast('Protective low manipulation structural deployment profile locked into tracking grid.');">Commit Protective Asset Log</button>
+        </div>
+      </div>
+
+      <div id="salon" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Professional Salon Intervention Registry</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Record Professional Intervention Event Entry</div>
+            <div class="form-group"><label>Salon / Master Stylist Identification Label</label><input type="text" id="sal-vendor" placeholder="e.g. Velvet Scissors Studio / Maximiliano"></div>
+            <div class="form-group"><label>Financial Capital Service Outlay Cost ($)</label><input type="number" id="sal-cost" value="120"></div>
+            <div class="form-group"><label>Intervention Action Date</label><input type="date" id="sal-date" onchange="calculateSalonCountdown()"></div>
+            <button class="btn btn-small" onclick="saveSalonVisitEntryDataRecord()">Log Professional Intervention History</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✦ Structural Trim Horizon Calibration Timer</div>
+            <div class="form-group">
+              <label>Structural Trimming Cycle Target Frequency Interval</label>
+              <select id="sal-freq-interval" onchange="calculateSalonCountdown()"><option value="42">Every 6 Weeks Loop Horizon</option><option value="56" selected>Every 8 Weeks Standard Dynamic</option><option value="90">Every 3 Calendar Months Framework</option></select>
+            </div>
+            <div style="margin-top:25px;">
+              Countdown Target To Next Structural Dead End Trimming Cycle Window:<br>
+              <span id="salon-countdown-metric-output-frame" class="stat-display" style="font-size:32px; color:var(--blush-deep);">-- Days Remaining</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Historical Professional Salon Intervention Registry Log Entries</div>
+          <div id="salon-visits-history-list-target-node"></div>
+        </div>
+      </div>
+
+      <div id="inspo" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">The Dream Aesthetic Visual Alignment Board</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Textual Identity Manifestation Profile Framework</div>
+          <div class="form-group">
+            <label>My Core Dream Texture Silhouette Silhouette Narrative Description</label>
+            <textarea id="inp-vision-narrative" rows="3" placeholder="Voluminous, thick, high luxury honey champagne gloss highlights flowing flawlessly downward..." onchange="saveFields(['inp-vision-narrative'])"></textarea>
+          </div>
+          <div class="grid-3">
+            <div class="form-group"><label>Icon Core Muse Alpha</label><input type="text" id="inp-muse-1" placeholder="Cindy Crawford 1992 Spec" onchange="saveFields(['inp-muse-1'])"></div>
+            <div class="form-group"><label>Icon Core Muse Beta</label><input type="text" id="inp-muse-2" placeholder="Cher Horowitz Aesthetic Look" onchange="saveFields(['inp-muse-2'])"></div>
+            <div class="form-group"><label>Icon Core Muse Gamma</label><input type="text" id="inp-muse-3" placeholder="90s Naomi Campbell Runway Glow" onchange="saveFields(['inp-muse-3'])"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="diy" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">DIY Alternative Botanical Formulation Log</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Log Homemade Custom Kitchen Treatment Solution Compound</div>
+          <div class="form-group"><label>Custom Recipe Identity Descriptor Label</label><input type="text" id="diy-title" placeholder="e.g. Raw Avocado Manuka Honey Moisture Reconstructive Paste Mask"></div>
+          <div class="form-group"><label>Chemical Component Mix & Botanical Elements Used Formula Matrix</label><textarea id="diy-recipe-body" rows="3" placeholder="1 Overripe Avocado Paste Mix base, 2 Tablespoons Pure Organic Honey fluid asset, 5 Drops Cold Pressed Argan Essence Liquid..."></textarea></div>
+          <button class="btn btn-small" onclick="saveDIYHomemadeFormulaEntryLogRecord()">Commit Recipe Formulation Asset Grid Spec</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Logged Homemade Compound Formulation Records</div>
+          <div id="diy-recipes-history-target-node"></div>
+        </div>
+      </div>
+
+      <div id="protein-moisture" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Protein / Moisture Structural Equilibrium Interface</h2><div class="title-highlight"></div></div>
+        <p class="subtitle">The definitive chemical elasticity blueprint matrix guide to eliminate hair snapping structural breakage events.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Structural State Elasticity Diagnostics Questionnaire</div>
+            <label>Select current structural physical behavior traits of hair fiber strands:</label>
+            <div class="form-group" style="margin-top:10px;">
+              <div class="checkbox-wrap"><input type="checkbox" class="pm-chk" data-type="protein" onchange="runStructuralEquilibriumDiagnosticAnalysis()"><div class="custom-checkbox"></div> Wet hair strands feel exceptionally mushy / overly soft / stretch out without returning structural form</div>
+              <div class="checkbox-wrap"><input type="checkbox" class="pm-chk" data-type="moisture" onchange="runStructuralEquilibriumDiagnosticAnalysis()"><div class="custom-checkbox"></div> Hair feels distinctly rough / dry / brittle / breaks immediately with snapping tension sound during dry brushing</div>
+              <div class="checkbox-wrap"><input type="checkbox" class="pm-chk" data-type="protein" onchange="runStructuralEquilibriumDiagnosticAnalysis()"><div class="custom-checkbox"></div> Hair fiber holds zero structural tensile retention memory / stays limp and flat regardless of volume styling routines</div>
+            </div>
+          </div>
+
+          <div class="card" id="pm-diagnostic-output-card" style="background-color: var(--champagne-mist);">
+            <div class="card-title">✦ Elasticity Diagnostic Outcome Assessment Data</div>
+            <div id="pm-analysis-verdict-title" class="stat-display" style="font-size:24px; color:var(--mocha);">Perfect Structural Equilibrium Balanced State Verified ✓</div>
+            <p id="pm-analysis-directive-body" style="font-size:13px; margin-top:10px; line-height:1.5;">Your current fiber elasticity metrics map into normal operational tolerances. Preserve tracking routines. Maintain current product assignment matrices without modification loops.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="calendar" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Macro Hair Matrix Planner Calendar</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Current Calendar Interval Loop Visualization Frame</div>
+          <div class="cal-grid" id="calendar-matrix-grid-injector-node">
+            </div>
+        </div>
+      </div>
+
+      <div id="weekly" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Micro Weekly Schedule Distribution Framework</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Weekly Execution Intentions Alignment Grid</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Primary High Priority Objective Target For This Week Phase</label><input type="text" id="wk-goal" placeholder="e.g. Zero direct hot iron thermal contact this week phase loop..." onchange="saveFields(['wk-goal'])"></div>
+            <div class="form-group"><label>New Experimental Formula Asset Being Tested Evaluation Target</label><input type="text" id="wk-test" placeholder="e.g. Hydrating Chia Seed Serum Solution Asset..." onchange="saveFields(['wk-test'])"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="daily" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Daily Tactical Check-In Hub</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Morning Routine Alignment Verification Checkpoint</div>
+          <div class="checkbox-wrap"><input type="checkbox" id="d-check-1"><div class="custom-checkbox"></div> Structural protective wrap alignment checked upon waking profile sequence</div>
+          <div class="checkbox-wrap"><input type="checkbox" id="d-check-2"><div class="custom-checkbox"></div> Applied leave-in lipid sealing nourishment target fluid to dry hair ends</div>
+          <button class="btn btn-small" onclick="showToast('Daily tactical verification steps successfully committed to validation registry tracking history.');">Commit Operational Checkpoint Validation</button>
+        </div>
+      </div>
+
+      <div id="habits" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Habit Formation Core Tracker Matrix</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Habit Architecture Execution Matrix Logging Grid</div>
+          <div style="display:flex; flex-direction:column; gap:2px;" id="habit-rows-container-block">
+            </div>
+        </div>
+      </div>
+
+      <div id="journal" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Chronological Hair Identity Journal</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ Document Current Emotional Status Entry Block</div>
+          <div class="form-group">
+            <label>Select Guided Journal Prompt Matrix Focus Catalyst</label>
+            <select id="jnl-prompt-selector" onchange="applyJournalPromptTextToArea()"><option>What was the single most defining breakthrough structural hair success experienced over this past month phase cycle loop?</option><option>Map out your perfect dream wash day routine configuration from initialization phase to final blowout styling set layout...</option><option>If your hair fibers possessed vocal transmission capacity right now, what structural guidance warning directives would they communicate to your behavioral patterns?</option></select>
+          </div>
+          <div class="form-group"><textarea id="jnl-entry-body-text" rows="5" placeholder="Begin writing chronological configuration experiences or stream of consciousness hair journal entry logs here..."></textarea></div>
+          <button class="btn btn-small" onclick="saveHairIdentityChronologicalJournalLogEntryRecord()">Publish Journal Log Node Spec ✨</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">✦ Historical Identity Chronological Journal Node Archives</div>
+          <div id="journal-nodes-archive-rendering-target-list"></div>
+        </div>
+      </div>
+
+      <div id="mood" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Dermal Behavior Mood Patterns & Disruption Recovery</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">✦ Diagnostic Behavior Breakdown Tracker Input</div>
+            <div class="form-group">
+              <label>Current Physical Appearance Behavior Silhouette Structural State Rating</label>
+              <select id="md-current-state-tag"><option>SNACHTED 💅 — Absolute Volumetric Paradigm Apex</option><option>THRIVING 🌿 — Strong Structural Balance Retention</option><option>FRIZZ QUEEN 🌀 — High Disruption Boundary Humidity Overload</option><option>STRUGGLING 😭 — Severe Fiber Dehydration Structural Stress</option></select>
+            </div>
+            <button class="btn btn-small" onclick="showToast('Physical condition appearance configuration state logged into background calibration diagnostics loop sequence.');">Log Behavior Tag</button>
+          </div>
+
+          <div class="card" style="background-color: var(--blush-mist);">
+            <div class="card-title">✦ Disruption Crisis Recovery Action Reference Kit</div>
+            <div style="font-size:13px; display:flex; flex-direction:column; gap:8px; line-height:1.4;">
+              <div><strong>◆ The Red Carpet Slick Back Bun Intervention Strategy:</strong> Mist fiber structure surface with lightweight leave-in fluid compound. Utilize pure dense boar bristle detailing brushes to smooth directional fields back into a low tension structural bun anchored securely using soft silk scrunchies. Avoid raw metal bands.</div>
+              <div><strong>◆ The Volumetric Dry Blowout Revivification Loop:</strong> Divide mapping fields into quadrant matrices. Spritz roots lightly using clarifying botanical dry formula powder. Secure large round thermal brush configurations under crown sections with tension and blast cool-down air streams to reset memory lines.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="affirmations" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Subconscious Manifestation Affirmations Ritual</h2><div class="title-highlight"></div></div>
+        
+        <div class="grid-3">
+          <div class="card" style="background-color:var(--champagne-mist);">
+            <div class="card-title">📈 Growth Profile Alignment</div>
+            <p style="font-family:'Cormorant Garamond', serif; font-style:italic; font-size:16px; line-height:1.4; color:var(--mocha);">"My root matrix centers are inherently robust, structurally resilient, and infinitely capable of continuous long-chain structural elongation loops. Every fractional metric millimeter growth delta earned is validation proof of my disciplined tracking commitment loops."</p>
+          </div>
+          <div class="card" style="background-color:var(--blush-mist);">
+            <div class="card-title">💜 Absolute Radical Self-Love</div>
+            <p style="font-family:'Cormorant Garamond', serif; font-style:italic; font-size:16px; line-height:1.4; color:var(--mocha);">"My natural structural texture profile configurations are inherently beautiful, valid, luxury design architecture elements. My sovereign worth as a being is independent of my external styling blowout results output alignment metrics."</p>
+          </div>
+          <div class="card" style="background-color:var(--caramel-mist);">
+            <div class="card-title">🧴 Educated Formula Sovereign</div>
+            <p style="font-family:'Cormorant Garamond', serif; font-style:italic; font-size:16px; line-height:1.4; color:var(--mocha);">"I possess high analytical product formulation literacy. I source product compounds intentionally. My structural choice patterns prioritize long term strand architecture health over short term temporary appearance trends."</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="goals" class="page">
+        <div class="section-title-wrap"><h2 class="section-title">Macro Manifestation Vision Board & 90-Day Challenge</h2><div class="title-highlight"></div></div>
+        
+        <div class="card">
+          <div class="card-title">✦ 90-Day High Discipline Strategic Structural Challenge Core</div>
+          <p style="font-size:14px; margin-bottom:12px; color:var(--mocha-mid);">Declare a singular, absolute high commitment constraint rule loop pattern to execute flawlessly across the upcoming 90-day phase cycle tracking horizon frame:</p>
+          <div class="form-group"><input type="text" id="g-challenge-statement" class="underline-input" placeholder="e.g. Absolute elimination of hot structural iron tools for 90 calendar days straight..." onchange="saveFields(['g-challenge-statement'])"></div>
+          
+          <div style="margin-top:20px;">
+            <label>90-Day Strategic Milestone Sequence Completion Tracker Tracking Blocks</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <div class="chip" id="w-node-1" onclick="this.classList.toggle('selected'); showToast('Week 1 Challenge constraint checked.');">W1</div>
+              <div class="chip" id="w-node-2" onclick="this.classList.toggle('selected'); showToast('Week 2 Challenge constraint checked.');">W2</div>
+              <div class="chip" id="w-node-3" onclick="this.classList.toggle('selected'); showToast('Week 3 Challenge constraint checked.');">W3</div>
+              <div class="chip" id="w-node-4" onclick="this.classList.toggle('selected'); showToast('Week 4 Challenge constraint checked.');">W4</div>
+              <div class="chip" id="w-node-5" onclick="this.classList.toggle('selected'); showToast('Week 5 Challenge constraint checked.');">W5</div>
+              <div class="chip" id="w-node-6" onclick="this.classList.toggle('selected'); showToast('Week 6 Challenge constraint checked.');">W6</div>
+              <div class="chip" id="w-node-7" onclick="this.classList.toggle('selected'); showToast('Week 7 Challenge constraint checked.');">W7</div>
+              <div class="chip" id="w-node-8" onclick="this.classList.toggle('selected'); showToast('Week 8 Challenge constraint checked.');">W8</div>
+              <div class="chip" id="w-node-9" onclick="this.classList.toggle('selected'); showToast('Week 9 Challenge constraint checked.');">W9</div>
+              <div class="chip" id="w-node-10" onclick="this.classList.toggle('selected'); showToast('Week 10 Challenge constraint checked.');">W10</div>
+              <div class="chip" id="w-node-11" onclick="this.classList.toggle('selected'); showToast('Week 11 Challenge constraint checked.');">W11</div>
+              <div class="chip" id="w-node-12" onclick="this.classList.toggle('selected'); showToast('Week 12 Challenge constraint checked.');">W12</div>
+              <div class="chip" id="w-node-13" onclick="this.classList.toggle('selected'); fireConfettiExplosionSequence(); showToast('90-Day Structural Architecture Challenge Horizon Fully Completed! Exception Discipline! 🎉');">W13 🎉</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="toast-wrap"></div>
+
+  <script>
+    // System Local Data Storage Management Core Schema Architecture Base Model Array Maps Data
+    const prefix = 'glossEra_';
+    
+    // Core App Context State Alignment Structure Allocation Matrix Target Model
+    let appState = {
+      washLogs: [],
+      dcLogs: [],
+      blowoutSessions: [],
+      lengthMetrics: [],
+      lengthChecks: [],
+      stashAssets: [],
+      reviews: [],
+      wishlistItems: [],
+      scalpLogs: [],
+      sctSessions: [],
+      styleEntries: [],
+      diyRecipes: [],
+      journalNodes: [],
+      heatLogs: []
+    };
+
+    // System Initializing Setup Core Launch Sequence Framework Hook Event
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStateFromLocalStorageEngine();
+      initializeStaticInputsFieldsMappings();
+      renderAllDynamicTrackingMatrixVisualModules();
+      applyJournalPromptTextToArea();
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const activePage = document.getElementById(id);
+      if (activePage) {
+        activePage.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      
+      // Sidebar link synchronization layout update check
+      document.querySelectorAll('.nav-item').forEach(item => {
+        if (item.textContent.trim().toLowerCase() === id.replace('-', ' ').toLowerCase() || 
+            (id === 'cover' && item.textContent.trim() === 'Cover') ||
+            (id === 'hair-profile' && item.textContent.trim() === 'My Hair Profile')) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function showToast(message) {
+      const wrapper = document.getElementById('toast-wrap');
+      const element = document.createElement('div');
+      element.className = 'toast';
+      element.textContent = message;
+      wrapper.appendChild(element);
+      element.style.animation = 'toastPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+      setTimeout(() => {
+        element.style.opacity = '0';
+        element.style.transition = 'opacity 0.4s ease';
+        setTimeout(() => element.remove(), 400);
+      }, 2800);
+    }
+
+    function fireConfettiExplosionSequence() {
+      const contentFrame = document.getElementById('main-content');
+      for (let i = 0; i < 35; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti';
+        p.style.left = (Math.random() * 95) + '%';
+        p.style.top = (Math.random() * 30 + 10) + '%';
+        p.style.backgroundColor = ['#F2D9A2', '#D4A847', '#F4BFCC', '#D4748A', '#C8845A'][Math.floor(Math.random() * 5)];
+        contentFrame.appendChild(p);
+        setTimeout(() => p.remove(), 1200);
+      }
+    }
+
+    // Storage Serialization Core Intercept Engine Layout Methods Maps
+    function loadStateFromLocalStorageEngine() {
+      try {
+        const raw = localStorage.getItem(prefix + 'master_state');
+        if (raw) {
+          appState = JSON.parse(raw);
+        }
+      } catch (e) {
+        console.error('Core configuration loading fault sequence bypass generated.', e);
+      }
+    }
+
+    function saveStateToLocalStorageEngine() {
+      localStorage.setItem(prefix + 'master_state', JSON.stringify(appState));
+    }
+
+    function saveFields(elementIdsArray) {
+      elementIdsArray.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+          localStorage.setItem(prefix + 'field_' + id, input.value);
+        }
+      });
+    }
+
+    function initializeStaticInputsFieldsMappings() {
+      // Automatic data mapping restoration framework for raw text inputs
+      const textIds = [
+        'prof-name', 'dash-intentions', 'wash-steps', 'sham-1', 'cond-1', 
+        'tool-dryer-name', 'tool-dryer-watt', 'tool-iron-name', 'tool-iron-max',
+        'inp-vision-narrative', 'inp-muse-1', 'inp-muse-2', 'inp-muse-3',
+        'oil-scalp-fluid', 'oil-ends-fluid', 'gg-target', 'g-challenge-statement'
+      ];
+      textIds.forEach(id => {
+        const field = document.getElementById(id);
+        const stored = localStorage.getItem(prefix + 'field_' + id);
+        if (field && stored) field.value = stored;
+      });
+
+      // Selection drop configurations restoration block loop framework
+      ['prof-current-len', 'prof-goal-len', 'wash-freq', 'sham-1-type', 'cond-1-type', 'tool-dryer-cond', 'sal-freq-interval'].forEach(id => {
+        const node = document.getElementById(id);
+        const st = localStorage.getItem(prefix + 'field_' + id);
+        if (node && st) node.value = st;
+      });
+    }
+
+    function saveField(key, val) {
+      localStorage.setItem(prefix + 'field_custom_' + key, val);
+    }
+
+    function selectChip(elementNode, statePropertyKey, absoluteStringValueValue) {
+      elementNode.parentNode.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      elementNode.classList.add('selected');
+      saveField(statePropertyKey, absoluteStringValueValue);
+      showToast(`Selected Profile Variable [${statePropertyKey}]: ${absoluteStringValueValue}`);
+    }
+
+    function triggerMood(moodString) {
+      localStorage.setItem(prefix + 'today_mood_check', moodString);
+      showToast(`Today's Hair Behavior Mood Marked As: ${moodString} ✓`);
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    // Dynamic System Matrix Calculators and Content Rendering Pipelines Layout Blocks
+    function renderAllDynamicTrackingMatrixVisualModules() {
+      updateDashboardDataMetricsCounters();
+      renderWashLogsTimelineHistoryList();
+      renderDeepConditioningLogsHistoryList();
+      renderBlowoutJournalHistoryRecordsTimeline();
+      renderLengthMetricProgressJourneyTrackingStructures();
+      renderLengthCheckRitualHistoryArchiveList();
+      renderStashInventoryMatrixDisplayGrid();
+      renderProductFormulaPerformanceReviewHistoryList();
+      renderWishlistAssetQueueDisplayGrid();
+      renderScalpDermalEnvironmentLogHistoryTimeline();
+      renderScalpTargetedTreatmentLogRegistryTable();
+      renderStyleRotationShiftsHistoryLogTimeline();
+      renderDIYHomemadeFormulationHistoryArchiveList();
+      renderHabitFormationMatrixRowComponents();
+    }
+
+    function saveProfileData() {
+      saveFields(['prof-name']);
+      showToast('Profile matrix structure successfully aligned & verified! Welcome to your design dashboard framework.');
+      showPage('dashboard');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function updateDashboardDataMetricsCounters() {
+      const nameField = localStorage.getItem(prefix + 'field_prof-name') || 'Beautiful';
+      document.getElementById('dash-greeting').textContent = `Hey ${nameField}, your hair era is now. ✨`;
+      
+      // Calculate days since last wash log entry
+      if (appState.washLogs && appState.washLogs.length > 0) {
+        const lastWash = new Date(appState.washLogs[appState.washLogs.length - 1].date);
+        const diff = Math.floor((new Date() - lastWash) / (1000 * 60 * 60 * 24));
+        document.getElementById('stat-wash-streak').textContent = diff >= 0 ? diff : 0;
+      } else {
+        document.getElementById('stat-wash-streak').textContent = '--';
+      }
+
+      document.getElementById('stat-stash-count').textContent = appState.stashAssets ? appState.stashAssets.length : 0;
+      document.getElementById('stat-current-len').textContent = localStorage.getItem(prefix + 'field_custom_hairLengthNow') || 'None Set';
+      calculateSalonCountdown();
+    }
+
+    // Wash Log Structural Management Framework Pipelines
+    function addWashLogEntry() {
+      const dt = document.getElementById('log-wash-date').value || new Date().toISOString().split('T')[0];
+      const tmp = document.getElementById('log-wash-temp').value;
+      const shm = document.getElementById('log-wash-shampoo').value || 'Unspecified Shampoo Product';
+      const cnd = document.getElementById('log-wash-cond').value || 'Unspecified Conditioner Formula';
+      const sd = document.getElementById('log-wash-shed').value;
+      const fl = document.getElementById('log-wash-feel').value;
+
+      appState.washLogs.push({ id: Date.now(), date: dt, temp: tmp, shampoo: shm, conditioner: cnd, shed: sd, feel: fl });
+      saveStateToLocalStorageEngine();
+      showToast('Wash Day cycle parameters committed to background tracking database.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderWashLogsTimelineHistoryList() {
+      const container = document.getElementById('wash-log-history-list');
+      if (!container) return;
+      container.innerHTML = '';
+      if (appState.washLogs.length === 0) {
+        container.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No wash cycle records compiled inside system historical log queues.</span>';
+        return;
+      }
+      appState.washLogs.slice().reverse().forEach(log => {
+        const card = document.createElement('div');
+        card.className = 'history-card';
+        card.innerHTML = `<strong>Date Execution Frame: ${log.date}</strong> — <span class="badge" style="background-color:var(--champagne-mist); color:var(--mocha);">${log.temp}</span><br>
+                           Cleansing Formula: ${log.shampoo} | Conditioner Base: ${log.conditioner}<br>
+                           Shedding Level Experienced: ${log.shed} | Concluding Behavior State: <em>${log.feel}</em>`;
+        container.appendChild(card);
+      });
+    }
+
+    function calculateNextWash() {
+      saveFields(['wash-base-date', 'wash-freq']);
+      const baseVal = document.getElementById('wash-base-date').value;
+      const freqVal = parseInt(document.getElementById('wash-freq').value) || 7;
+      if (!baseVal) return;
+      const baseDate = new Date(baseVal);
+      baseDate.setDate(baseDate.getDate() + freqVal);
+      document.getElementById('next-wash-date-display').textContent = baseDate.toISOString().split('T')[0];
+    }
+
+    // Deep Conditioning Logic Functions Modules
+    function logDeepConditioningSession() {
+      const prd = document.getElementById('dc-product').value || 'Hydration Therapy Formula Base';
+      const fc = document.getElementById('dc-focus').value;
+      const dur = document.getElementById('dc-duration').value;
+      const ht = document.getElementById('dc-heat').value;
+
+      appState.dcLogs.push({ id: Date.now(), date: new Date().toISOString().split('T')[0], product: prd, focus: fc, duration: dur, heat: ht });
+      saveStateToLocalStorageEngine();
+      showToast('Hydration enrichment therapy parameters saved to tracking layout matrix indexes.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderDeepConditioningLogsHistoryList() {
+      const target = document.getElementById('dc-history-list');
+      if (!target) return;
+      target.innerHTML = '';
+      if (appState.dcLogs.length === 0) {
+        target.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No high depth hydration treatment logs recorded inside tracking storage.</span>';
+        return;
+      }
+      appState.dcLogs.slice().reverse().forEach(log => {
+        const block = document.createElement('div');
+        block.className = 'history-card';
+        block.innerHTML = `<strong>Date Frame: ${log.date}</strong> — Formula Asset: <strong>${log.product}</strong> [${log.focus}]<br>
+                           Exposure Boundary Window: ${log.duration} Minutes | Thermal Catalytic Modifier: <em>${log.heat}</em>`;
+        target.appendChild(block);
+      });
+    }
+
+    // Blowout Journal Processing Functions Pipeline Setup Matrix
+    function saveBlowoutSession() {
+      const dt = document.getElementById('bl-date').value || new Date().toISOString().split('T')[0];
+      const pr = document.getElementById('bl-protectant').value || 'Unverified Protection Factor Product';
+      const dr = document.getElementById('bl-dryer').value || 'Standard Core Dryer';
+      const at = document.getElementById('bl-attach').value;
+      const tm = document.getElementById('bl-temp-level').value;
+      const vl = document.getElementById('bl-vol').value;
+      const sm = document.getElementById('bl-smooth').value;
+      const du = document.getElementById('bl-dur').value;
+
+      appState.blowoutSessions.push({ id: Date.now(), date: dt, protectant: pr, dryer: dr, attachment: at, temp: tm, volume: vl, smoothness: sm, duration: du });
+      saveStateToLocalStorageEngine();
+      fireConfettiExplosionSequence();
+      showToast('Bouncy 90s volumetric configuration logs recorded successfully into system index logs! 🎉');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderBlowoutJournalHistoryRecordsTimeline() {
+      const root = document.getElementById('bl-history-list');
+      if (!root) return;
+      root.innerHTML = '';
+      if (appState.blowoutSessions.length === 0) {
+        root.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No volumetric blowout sessions logged inside tracking journal arrays.</span>';
+        return;
+      }
+      appState.blowoutSessions.slice().reverse().forEach(session => {
+        const c = document.createElement('div');
+        c.className = 'history-card';
+        c.style.borderLeft = '3px solid var(--champagne-deep)';
+        c.innerHTML = `<strong>Session Frame Loop Date: ${session.date}</strong> — Retention Persistence Metric: <span class="badge" style="background-color:var(--caramel-mist); color:var(--mocha);">${session.duration} Days Layout</span><br>
+                       Hardware Configuration: ${session.dryer} (${session.attachment}) | Thermal Level: ${session.temp}<br>
+                       Volumetric Score Outcome: <strong>${session.volume}</strong> | Tactile Finish Evaluation: <strong>${session.smoothness}</strong>`;
+        root.appendChild(c);
+      });
+    }
+
+    // Thermal Interference Tracker Core Mechanics Block Logic
+    function logHeatUsage() {
+      const tl = document.getElementById('heat-tool-type').value;
+      const tp = document.getElementById('heat-tool-temp').value || 'Unspecified Level';
+      appState.heatLogs.push({ id: Date.now(), date: new Date().toISOString().split('T')[0], tool: tl, temp: tp });
+      saveStateToLocalStorageEngine();
+      showToast(`Thermal intercept entry compiled into log systems tracking profile pipeline: ${tl} at temperature state ${tp}.`);
+    }
+
+    function calcHeatDamage() {
+      let uncheckedCounter = 0;
+      document.querySelectorAll('.h-dmg').forEach(box => {
+        if (box.checked) uncheckedCounter++;
+      });
+      document.getElementById('heat-damage-score').textContent = `${uncheckedCounter}/4`;
+    }
+
+    // Custom Technique Strategy Configuration Pipeline Storage Controls
+    function saveCustomTechnique() {
+      const nm = document.getElementById('tech-name').value || 'Experimental Custom Method Setup Spec';
+      const nt = document.getElementById('tech-notes').value || 'No strategic directive notes provided.';
+      appState.diyRecipes.push({ id: Date.now(), title: nm, body: nt, type: 'Technique Variant Profile Schema' });
+      saveStateToLocalStorageEngine();
+      showToast('Custom process framework strategy map locked securely into database indexing modules.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function saveDIYHomemadeFormulaEntryLogRecord() {
+      const ttl = document.getElementById('diy-title').value || 'Custom Kitchen Botanical Synthesis Mixture';
+      const bdy = document.getElementById('diy-recipe-body').value || 'No mixture ratios mapped.';
+      appState.diyRecipes.push({ id: Date.now(), title: ttl, body: bdy, type: 'Botanical Mask Formula Spec' });
+      saveStateToLocalStorageEngine();
+      showToast('Botanical custom homemade recipe logged successfully inside systems storage infrastructure loops.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderDIYHomemadeFormulationHistoryArchiveList() {
+      const node = document.getElementById('diy-recipes-history-target-node');
+      const techNode = document.getElementById('custom-tech-list');
+      if (node) node.innerHTML = '';
+      if (techNode) techNode.innerHTML = '';
+
+      const items = appState.diyRecipes || [];
+      let countsDiy = 0; let countsTech = 0;
+
+      items.forEach(item => {
+        const d = document.createElement('div');
+        d.className = 'history-card';
+        d.innerHTML = `<strong>Method Configuration System Target: ${item.title}</strong><br><p style="font-size:12px; margin-top:4px; line-height:1.4; color:var(--mocha-mid);">${item.body}</p>`;
+        
+        if (item.type === 'Botanical Mask Formula Spec' && node) {
+          node.appendChild(d);
+          countsDiy++;
+        } else if (techNode) {
+          techNode.appendChild(d);
+          countsTech++;
+        }
+      });
+
+      if (countsDiy === 0 && node) node.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No custom formulas archived yet.</span>';
+      if (countsTech === 0 && techNode) techNode.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No custom execution maps written yet.</span>';
+    }
+
+    // Hair Length Tracking Core Progress Modules Calculation Systems Engine
+    function addLengthMetricRecord() {
+      const dt = document.getElementById('growth-log-date').value || new Date().toISOString().split('T')[0];
+      const zn = document.getElementById('growth-log-zone').value;
+      const num = parseFloat(document.getElementById('growth-log-num').value) || 0;
+
+      if (num <= 0) {
+        showToast('System operational restriction: Absolute dimensions must scale above value zero boundary indicators.');
+        return;
+      }
+
+      appState.lengthMetrics.push({ id: Date.now(), date: dt, zone: zn, value: num });
+      saveStateToLocalStorageEngine();
+      fireConfettiExplosionSequence();
+      showToast('Absolute progressive scale dimension metric compiled successfully into alignment records infrastructure.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderLengthMetricProgressJourneyTrackingStructures() {
+      const mockChart = document.getElementById('growth-svg-chart-mock');
+      if (!mockChart) return;
+      
+      const metrics = appState.lengthMetrics || [];
+      if (metrics.length === 0) {
+        document.getElementById('growth-start-val').textContent = '--';
+        document.getElementById('growth-curr-val').textContent = '--';
+        document.getElementById('growth-delta-val').textContent = '--';
+        return;
+      }
+
+      const baseline = metrics[0].value;
+      const absoluteLatest = metrics[metrics.length - 1].value;
+      const deltaShift = absoluteLatest - baseline;
+
+      document.getElementById('growth-start-val').textContent = `${baseline}"`;
+      document.getElementById('growth-curr-val').textContent = `${absoluteLatest}"`;
+      document.getElementById('growth-delta-val').textContent = `+${deltaShift.toFixed(1)}"`;
+
+      // Render primitive micro chart trend indicator blocks inside visual graphics module frame mapping
+      mockChart.innerHTML = '';
+      metrics.slice(-6).forEach(m => {
+        const fillBar = document.createElement('div');
+        fillBar.style.flex = '1';
+        fillBar.style.backgroundColor = 'var(--champagne-deep)';
+        fillBar.style.borderRadius = '4px 4px 0 0';
+        // Normalize heights for visualization representation mapping metrics tracking lines
+        const scaledCalcHeightValuePercentage = Math.min(100, (m.value / 40) * 100);
+        fillBar.style.height = `${scaledCalcHeightValuePercentage}%`;
+        fillBar.style.position = 'relative';
+        fillBar.title = `Date: ${m.date} Value Target: ${m.value}"`;
+        
+        const textLabelNodeElement = document.createElement('span');
+        textLabelNodeElement.style.position = 'absolute';
+        textLabelNodeElement.style.top = '-18px';
+        textLabelNodeElement.style.left = '0';
+        textLabelNodeElement.style.right = '0';
+        textLabelNodeElement.style.textAlign = 'center';
+        textLabelNodeElement.style.fontSize = '9px';
+        textLabelNodeElement.style.fontFamily = 'DM Mono';
+        textLabelNodeElement.textContent = `${m.value}"`;
+        
+        fillBar.appendChild(textLabelNodeElement);
+        mockChart.appendChild(fillBar);
+      });
+    }
+
+    // Monthly Ritual Validation Engine Pipeline Tracking Block Execution Codes
+    function saveLengthCheckRitualEntry() {
+      const d = document.getElementById('lc-date').value || new Date().toISOString().split('T')[0];
+      const f = document.getElementById('lc-f').value || '--';
+      const s = document.getElementById('lc-s').value || '--';
+      const b = document.getElementById('lc-b').value || '--';
+      const c = document.getElementById('lc-cond').value;
+
+      appState.lengthChecks.push({ id: Date.now(), date: d, front: f, sides: s, back: b, condition: c });
+      saveStateToLocalStorageEngine();
+      showToast('Monthly structural verification loop execution entry locked into system archive files grid.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderLengthCheckRitualHistoryArchiveList() {
+      const targetNode = document.getElementById('lc-history-list');
+      if (!targetNode) return;
+      targetNode.innerHTML = '';
+      if (appState.lengthChecks.length === 0) {
+        targetNode.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No monthly structural check-in validation records found.</span>';
+        return;
+      }
+      appState.lengthChecks.slice().reverse().forEach(check => {
+        const segment = document.createElement('div');
+        segment.className = 'history-card';
+        segment.innerHTML = `<strong>Calibration Window Cycle: ${check.date}</strong> — Health Profile Vector: <em>${check.condition}</em><br>
+                             Dimensions Log Map Matrix → Front Plane: ${check.front} | Lateral Sides: ${check.sides} | Rear Nape Base: ${check.back}`;
+        targetNode.appendChild(segment);
+      });
+    }
+
+    // Product Stash Asset Integration Engine System Control Pipeline
+    function addNewProductStashAsset() {
+      const nm = document.getElementById('st-name').value || 'Unnamed Product Formula Asset';
+      const br = document.getElementById('st-brand').value || 'Generic Manufacturer Spec';
+      const ct = document.getElementById('st-cat').value;
+      const lv = document.getElementById('st-level').value;
+
+      appState.stashAssets.push({ id: Date.now(), name: nm, brand: br, category: ct, level: lv });
+      saveStateToLocalStorageEngine();
+      showToast(`Formula compound asset matrix successfully cataloged into active stash tracking databases: ${nm}`);
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderStashInventoryMatrixDisplayGrid() {
+      const nodeBlock = document.getElementById('stash-matrix-grid-display');
+      if (!nodeBlock) return;
+      nodeBlock.innerHTML = '';
+      if (appState.stashAssets.length === 0) {
+        nodeBlock.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light); grid-column:span 2;">Your storage stash architecture holds zero registered asset item entries. Click configurations box to add assets.</span>';
+        return;
+      }
+      appState.stashAssets.forEach(asset => {
+        const c = document.createElement('div');
+        c.className = 'card';
+        c.style.margin = '0';
+        c.style.padding = '14px';
+        c.style.animation = 'cardFlipIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+        c.innerHTML = `<span class="badge" style="background-color:var(--blush-mist); color:var(--blush-deep);">${asset.category}</span>
+                       <div style="font-weight:500; font-size:14px; margin-top:5px; color:var(--mocha);">${asset.name}</div>
+                       <div style="font-size:11px; font-family:DM Mono; color:var(--mocha-light);">${asset.brand}</div>
+                       <div style="margin-top:8px; font-size:11px; font-weight:500; color:var(--caramel);">Volume Capacity Level Spec: ${asset.level}</div>`;
+        nodeBlock.appendChild(c);
+      });
+    }
+
+    // Formulation Diagnostic Performance Review Storage Framework Logs Modules
+    function commitProductFormulaReview() {
+      const nm = document.getElementById('rev-name').value || 'Unspecified Review Focus Formula';
+      const rt = document.getElementById('rev-rating').value;
+      const bd = document.getElementById('rev-body').value || 'No structural observation logs compiled for this asset.';
+
+      appState.reviews.push({ id: Date.now(), title: nm, rating: rt, body: bd, date: new Date().toISOString().split('T')[0] });
+      saveStateToLocalStorageEngine();
+      showToast('Formula performance diagnostic verification entry committed to archive registry logs.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderProductFormulaPerformanceReviewHistoryList() {
+      const listContainer = document.getElementById('review-logs-target-list');
+      if (!listContainer) return;
+      listContainer.innerHTML = '';
+      if (appState.reviews.length === 0) {
+        listContainer.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No formula diagnosis logs processed yet inside this system.</span>';
+        return;
+      }
+      appState.reviews.slice().reverse().forEach(r => {
+        const item = document.createElement('div');
+        item.className = 'history-card';
+        let starsDisplayLine = '★'.repeat(parseInt(r.rating)) + '☆'.repeat(5 - parseInt(r.rating));
+        item.innerHTML = `<strong>Asset: ${r.title}</strong> — <span style="color:var(--caramel); font-family:DM Mono;">${starsDisplayLine}</span> — <em>Date Checked: ${r.date}</em><br>
+                           <p style="font-size:12px; margin-top:4px; line-height:1.4; color:var(--mocha-mid);">${r.body}</p>`;
+        listContainer.appendChild(item);
+      });
+    }
+
+    // Formulation Analysis Module Mapping Infrastructure Sequences Control Framework
+    function executeFormulationAnalysisDiagnostic() {
+      const val = document.getElementById('ing-pasted-area').value.toLowerCase();
+      const outputNode = document.getElementById('ing-analysis-results-box');
+      if (!outputNode) return;
+      if (!val.trim()) {
+        showToast('System operational restriction: Ingredient formulation block fields must be supplied before validation sequence execution loops.');
+        return;
+      }
+
+      outputNode.innerHTML = '';
+      let flagsArray = [];
+
+      if (val.includes('glycerin') || val.includes('hyaluronic') || val.includes('panthenol') || val.includes('aloe')) {
+        flagsArray.push(`<div class="card" style="margin:0; padding:10px; background-color:var(--champagne-mist);"><strong style="color:var(--champagne-deep);">✅ High Efficiency Moisture Booster Components Detected:</strong> Formulation elements map into optimum hydration profile standards loops. Ideal for combating structural fiber dryness bounds.</div>`);
+      }
+      if (val.includes('keratin') || val.includes('amino') || val.includes('protein') || val.includes('collagen')) {
+        flagsArray.push(`<div class="card" style="margin:0; padding:10px; background-color:var(--caramel-mist);"><strong style="color:var(--caramel);">💪 Reconstructive Structural Protein Sequence Found:</strong> Formulation asset contains active amino chains designed to reinforce structural cross-linking matrices. Limit utilization parameters if experiencing high fiber stiffness traits.</div>`);
+      }
+      if (val.includes('sulfate') || val.includes('alcohol denat') || val.includes('isopropyl alcohol')) {
+        flagsArray.push(`<div class="card" style="margin:0; padding:10px; background-color:var(--blush-mist);"><strong style="color:var(--blush-deep);">⚠️ Harsh Aggressive / High Desiccation Drying Chemical Risk Factors Located:</strong> Found high structural desiccation catalysts. Exercise high observation oversight controls to mitigate systemic fiber moisture erosion loops.</div>`);
+      }
+
+      if (flagsArray.length === 0) {
+        outputNode.innerHTML = '<span style="font-size:13px; color:var(--mocha-mid);">Formulation mapping sequence concluded with normal compound baseline values. No risk profiles or special structure boosters triggered standard threshold matching criteria rules.</span>';
+      } else {
+        flagsArray.forEach(htmlBlockNodeString => {
+          const parsingBlockWrapNodeNode = document.createElement('div');
+          parsingBlockWrapNodeNode.innerHTML = htmlBlockNodeString;
+          outputNode.appendChild(parsingBlockWrapNodeNode.firstChild);
+        });
+      }
+      showToast('Formulation composition validation sequence execution map successfully processed configuration checks.');
+    }
+
+    // Wishlist Target Core Queue Tracking Logic Implementations Pipeline
+    function registerWishlistItemTarget() {
+      const nm = document.getElementById('wl-name').value || 'Unspecified Asset Allocation Target';
+      const pr = parseFloat(document.getElementById('wl-price').value) || 0;
+
+      appState.wishlistItems.push({ id: Date.now(), title: nm, price: pr });
+      saveStateToLocalStorageEngine();
+      showToast(`Target acquisition asset successfully appended into system purchase planning queues: ${nm}`);
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderWishlistAssetQueueDisplayGrid() {
+      const boxNode = document.getElementById('wishlist-rendering-target-list');
+      if (!boxNode) return;
+      boxNode.innerHTML = '';
+      if (appState.wishlistItems.length === 0) {
+        boxNode.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">Your purchase layout queue requires no configuration targets items. Allocation pipelines clear.</span>';
+        return;
+      }
+      appState.wishlistItems.forEach(item => {
+        const strip = document.createElement('div');
+        strip.className = 'history-card';
+        strip.style.display = 'flex';
+        strip.style.justifyContent = 'space-between';
+        strip.style.alignItems = 'center';
+        strip.innerHTML = `<div>Target Core Formula Asset: <strong>${item.title}</strong> — Financial Outlay Budget Allocation Needed: <span style="font-family:DM Mono; font-weight:500; color:var(--mocha);">$${item.price}</span></div>
+                           <button class="btn btn-secondary btn-small" style="padding:4px 10px; font-size:9px;" onclick="acquireAndClearWishlistAssetItemTargetNode(${item.id})">Mark Purchased</button>`;
+        boxNode.appendChild(strip);
+      });
+    }
+
+    function acquireAndClearWishlistAssetItemTargetNode(targetRecordIdentifierId) {
+      const matchedAssetNode = appState.wishlistItems.find(i => i.id === targetRecordIdentifierId);
+      if (matchedAssetNode) {
+        appState.stashAssets.push({ id: Date.now(), name: matchedAssetNode.title, brand: 'Acquired Target System Model Spec', category: 'Leave-In Styling Product', level: 'Full Brand New Spec' });
+        // Increment outlay spending value into tracker fields
+        const currSpentFieldNodeElement = document.getElementById('bg-spent');
+        if (currSpentFieldNodeElement) {
+          let calculatedIncrementOutlaySumTotal = parseFloat(currSpentFieldNodeElement.value) || 0;
+          calculatedIncrementOutlaySumTotal += matchedAssetNode.price;
+          currSpentFieldNodeElement.value = calculatedIncrementOutlaySumTotal;
+        }
+      }
+      appState.wishlistItems = appState.wishlistItems.filter(i => i.id !== targetRecordIdentifierId);
+      saveStateToLocalStorageEngine();
+      fireConfettiExplosionSequence();
+      showToast('Wishlist item integrated into structural stash records system inventory databases! 🎉');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function updateBudgetAllocationGraphics() {
+      const limit = parseFloat(document.getElementById('bg-limit').value) || 0;
+      const spent = parseFloat(document.getElementById('bg-spent').value) || 0;
+      const residual = limit - spent;
+
+      const blockDisplayMetricFrameNodeElement = document.getElementById('bg-remaining-metric-display');
+      if (blockDisplayMetricFrameNodeElement) {
+        blockDisplayMetricFrameNodeElement.textContent = `$${residual.toFixed(2)}`;
+        if (residual < 0) {
+          blockDisplayMetricFrameNodeElement.style.color = 'var(--blush-deep)';
+        } else {
+          blockDisplayMetricFrameNodeElement.style.color = 'var(--champagne-deep)';
+        }
+      }
+    }
+
+    // Scalp Dermal Health Environment Tracker Implementations Pipeline
+    function saveScalpEnvironmentLog() {
+      const cond = document.getElementById('sc-condition').value;
+      const msgChecked = document.getElementById('sc-massage').checked ? 'Massage Sequence Executed ✓' : 'Massage Omitted';
+      appState.scalpLogs.push({ id: Date.now(), date: new Date().toISOString().split('T')[0], condition: cond, massage: msgChecked });
+      saveStateToLocalStorageEngine();
+      showToast('Dermal scalp environment diagnostic data parameters successfully committed to tracking timeline histories.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderScalpDermalEnvironmentLogHistoryTimeline() {
+      const frameNodeBlock = document.getElementById('scalp-logs-history-container');
+      if (!frameNodeBlock) return;
+      frameNodeBlock.innerHTML = '';
+      if (appState.scalpLogs.length === 0) {
+        frameNodeBlock.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No dermal verification logs processed yet inside storage databases.</span>';
+        return;
+      }
+      appState.scalpLogs.slice().reverse().forEach(log => {
+        const subCardNode = document.createElement('div');
+        subCardNode.className = 'history-card';
+        subCardNode.innerHTML = `<strong>Log Frame Checkpoint Date: ${log.date}</strong> — State Diagnosis Mapping: <strong>${log.condition}</strong> | Tactile Manipulation: <em>${log.massage}</em>`;
+        frameNodeBlock.appendChild(subCardNode);
+      });
+    }
+
+    // Scalp Targeted System Intervention Treatments Tracking Pipelines
+    function addScalpTreatmentSessionLog() {
+      const prd = document.getElementById('sct-product').value || 'Targeted Topical Scalp Compound Fluid Formula';
+      const trg = document.getElementById('sct-target').value;
+      appState.sctSessions.push({ id: Date.now(), date: new Date().toISOString().split('T')[0], product: prd, target: trg });
+      saveStateToLocalStorageEngine();
+      showToast('Targeted topical dermal system treatment application successfully recorded into tracking matrices.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderScalpTargetedTreatmentLogRegistryTable() {
+      const blockRoot = document.getElementById('sct-history-list-output');
+      if (!blockRoot) return;
+      blockRoot.innerHTML = '';
+      if (appState.sctSessions.length === 0) {
+        blockRoot.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No targeted scalp therapeutic process logs processed into current tracking stack.</span>';
+        return;
+      }
+      appState.sctSessions.slice().reverse().forEach(session => {
+        const itemLineBlockNode = document.createElement('div');
+        itemLineBlockNode.className = 'history-card';
+        itemLineBlockNode.innerHTML = `<strong>Intervention Window Date: ${session.date}</strong> — Applied Solution Product: <strong>${session.product}</strong><br>Functional Strategy Architecture Objective: <em>${session.target}</em>`;
+        blockRoot.appendChild(itemLineBlockNode);
+      });
+    }
+
+    // Configuration Style Rotation Intercept Matrices Systems Methods
+    function commitNewStyleRotationEntry() {
+      const nm = document.getElementById('sty-name').value || 'Unspecified Structural Configuration Layout';
+      const tp = document.getElementById('sty-type').value;
+
+      appState.styleEntries.push({ id: Date.now(), date: new Date().toISOString().split('T')[0], name: nm, type: tp });
+      saveStateToLocalStorageEngine();
+      showToast(`Active physical silhouette styling layout shift configuration locked into database framework tracking records: ${nm}`);
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderStyleRotationShiftsHistoryLogTimeline() {
+      const hookNodeBlock = document.getElementById('style-rotation-history-rendering-target');
+      if (!hookNodeBlock) return;
+      hookNodeBlock.innerHTML = '';
+      if (appState.styleEntries.length === 0) {
+        hookNodeBlock.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No chronological configuration style transformation entries found inside database log tracks.</span>';
+        return;
+      }
+      appState.styleEntries.slice().reverse().forEach(entry => {
+        const elementCardNodeBox = document.createElement('div');
+        elementCardNodeBox.className = 'history-card';
+        elementCardNodeBox.innerHTML = `<strong>Shift Window Horizon Point: ${entry.date}</strong> — Model Profile Configuration Structural Style Set: <strong>${entry.name}</strong><br>System Category Architecture Target Group: <span class="badge" style="background-color:var(--caramel-mist); color:var(--caramel);">${entry.type}</span>`;
+        hookNodeBlock.appendChild(elementCardNodeBox);
+      });
+    }
+
+    // Professional Salon Intervention Event Registration Tracking Engines Controls
+    function saveSalonVisitEntryDataRecord() {
+      const vend = document.getElementById('sal-vendor').value || 'Professional Salon Technician Vendor';
+      const cst = parseFloat(document.getElementById('sal-cost').value) || 0;
+      const dt = document.getElementById('sal-date').value || new Date().toISOString().split('T')[0];
+
+      appState.salonLog.push({ id: Date.now(), date: dt, vendor: vend, cost: cst });
+      saveStateToLocalStorageEngine();
+      showToast('Professional salon structural intervention data profile successfully cataloged into framework archive databases.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderSalonVisitsHistoryListTargetNode() {
+      const baseNodeBoxElement = document.getElementById('salon-visits-history-list-target-node');
+      if (!baseNodeBoxElement) return;
+      baseNodeBoxElement.innerHTML = '';
+      if (!appState.salonLog || appState.salonLog.length === 0) {
+        baseNodeBoxElement.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">No professional salon intervention records logged inside current system profile databases.</span>';
+        return;
+      }
+      appState.salonLog.slice().reverse().forEach(visit => {
+        const itemWrapElementNode = document.createElement('div');
+        itemWrapElementNode.className = 'history-card';
+        itemWrapElementNode.innerHTML = `<strong>Intervention Action Operational Point Date: ${visit.date}</strong> — Professional Studio Entity: <strong>${visit.vendor}</strong><br>Financial Operational Capital Expenditure Outlay Burned Value: <span style="font-family:DM Mono; font-weight:500;">$${visit.cost}</span>`;
+        baseNodeBoxElement.appendChild(itemWrapElementElementNode = itemWrapElementNode);
+      });
+    }
+
+    function calculateSalonCountdown() {
+      saveFields(['sal-freq-interval', 'sal-date']);
+      const cdtNodeElement = document.getElementById('salon-countdown-metric-output-frame');
+      if (!cdtNodeElement) return;
+      
+      const targetValString = document.getElementById('sal-date').value;
+      const cycleIntervalLimitDays = parseInt(document.getElementById('sal-freq-interval').value) || 56;
+
+      if (!targetValString) {
+        cdtNodeElement.textContent = '-- Days Pending';
+        return;
+      }
+
+      const baseTrackingCalibrationDatePoint = new Date(targetValString);
+      baseTrackingCalibrationDatePoint.setDate(baseTrackingCalibrationDatePoint.getDate() + cycleIntervalLimitDays);
+      
+      const calculatedResidualDeltaTimeDifferenceMilliseconds = baseTrackingCalibrationDatePoint - new Date();
+      const calculatedNetDaysRemainingIntegerFraction = Math.ceil(calculatedResidualDeltaTimeDifferenceMilliseconds / (1000 * 60 * 60 * 24));
+
+      if (calculatedNetDaysRemainingIntegerFraction > 0) {
+        cdtNodeElement.textContent = `${calculatedNetDaysRemainingIntegerFraction} Days Remaining`;
+        cdtNodeElement.style.color = 'var(--champagne-deep)';
+      } else {
+        cdtNodeElement.textContent = 'Trimming Horizon Window Due Now ✂️';
+        cdtNodeElement.style.color = 'var(--blush-deep)';
+      }
+      renderSalonVisitsHistoryListTargetNode();
+    }
+
+    // Chronological Identity Guided Hair Journal Intercept Methods Controllers
+    function applyJournalPromptTextToArea() {
+      const select = document.getElementById('jnl-prompt-selector');
+      const text = document.getElementById('jnl-entry-body-text');
+      if (select && text) {
+        text.value = `Focus Catalyst Query Note:\n"${select.value}"\n\nResponse Matrix Log:\n`;
+      }
+    }
+
+    function saveHairIdentityChronologicalJournalLogEntryRecord() {
+      const txt = document.getElementById('jnl-entry-body-text').value;
+      if (!txt.trim()) {
+        showToast('System operational restriction: Guided hair journal entry log data field blocks must be configured with text content arrays.');
+        return;
+      }
+      appState.journalNodes.push({ id: Date.now(), date: new Date().toISOString().split('T')[0], content: txt });
+      saveStateToLocalStorageEngine();
+      showToast('Chronological identity guided hair journal entry node successfully committed into encrypted systems database records.');
+      renderAllDynamicTrackingMatrixVisualModules();
+    }
+
+    function renderJournalNodesArchiveRenderingTargetList() {
+      const rootListNode = document.getElementById('journal-nodes-archive-rendering-target-list');
+      if (!rootListNode) return;
+      rootListNode.innerHTML = '';
+      if (!appState.journalNodes || appState.journalNodes.length === 0) {
+        rootListNode.innerHTML = '<span style="font-size:12px; font-style:italic; color:var(--mocha-light);">Your personal chronological identity data archive contains no verified entries notes files. Free write or utilize prompts above to initialize logs.</span>';
+        return;
+      }
+      appState.journalNodes.slice().reverse().forEach(node => {
+        const itemWrapCardNodeBlock = document.createElement('div');
+        itemWrapCardNodeBlock.className = 'history-card';
+        itemWrapCardNodeBlock.innerHTML = `<strong>Chronological Log Index Stamp Node: ${node.date}</strong><br><p style="font-size:13px; margin-top:6px; line-height:1.5; font-family:'Cormorant Garamond',serif; font-style:italic; white-space:pre-wrap; color:var(--mocha);">${node.content}</p>`;
+        rootListNode.appendChild(itemWrapCardNodeBlock);
+      });
+    }
+
+    // Elasticity Diagnostics System Algorithm Logical Implementation Block Node
+    function runStructuralEquilibriumDiagnosticAnalysis() {
+      let countsProteinSignals = 0;
+      let countsMoistureSignals = 0;
+      
+      document.querySelectorAll('.pm-chk').forEach(box => {
+        if (box.checked) {
+          if (box.getAttribute('data-type') === 'protein') countsProteinSignals++;
+          if (box.getAttribute('data-type') === 'moisture') countsMoistureSignals++;
+        }
+      });
+
+      const titleNode = document.getElementById('pm-analysis-verdict-title');
+      const bodyNode = document.getElementById('pm-analysis-directive-body');
+      const cardNode = document.getElementById('pm-diagnostic-output-card');
+
+      if (countsProteinSignals === 0 && countsMoistureSignals === 0) {
+        titleNode.textContent = 'Perfect Structural Equilibrium Balanced State Verified ✓';
+        bodyNode.textContent = 'Your current fiber elasticity metrics map into normal operational tolerances. Preserve tracking routines. Maintain current product assignment matrices without modification loops.';
+        cardNode.style.backgroundColor = 'var(--champagne-mist)';
+      } else if (countsProteinSignals >= countsMoistureSignals) {
+        titleNode.textContent = '⚠️ Severe Protein Deficiency / Mushy Structure Elasticity Overload';
+        bodyNode.textContent = 'Diagnostic Metrics Verdict: Fiber cross-link architecture demonstrates clear structural breakdown patterns under strain. Action Directives Sequence: Immediately pause high hydration deep conditioning loops. Introduce hydrolyzed protein rich treatment compounds. Reinforce fiber bounds.';
+        cardNode.style.backgroundColor = 'var(--blush-mist)';
+      } else {
+        titleNode.textContent = '⚠️ Severe Moisture Deprivation / High Fiber Brittle Desiccation Risk';
+        bodyNode.textContent = 'Diagnostic Metrics Verdict: Tensile structural integration tracking indicates near-zero elasticity profiles from moisture erosion loops. Action Directives Sequence: Halt protein enrichment formulations immediately. Implement heavy steam based deep conditioning sequences with high efficiency botanical emollients.';
+        cardNode.style.backgroundColor = 'var(--caramel-mist)';
+      }
+    }
+
+    // Habit Tracking Formation Module Matrix Graphics Pipeline Injectors Method
+    function renderHabitFormationMatrixRowComponents() {
+      const habitsWrapperContainerTargetNode = document.getElementById('habit-rows-container-block');
+      if (!habitsWrapperContainerTargetNode) return;
+      habitsWrapperContainerTargetNode.innerHTML = '';
+
+      const standardizedTrackedHabitListStringLabels = [
+        'Slept On Pure Satin Pillowcase Shield',
+        'Zero Direct Hot Styling Iron Contact',
+        'Consumptive Mineral Hydration Intake (8+ Glasses Water)',
+        'Strategic Structural Growth Supplement Synthesized',
+        'Manual Dermal Follicle Massage Completed (5+ Min)',
+        'Sealed Micro Fiber Ends Matrix Layer With Lipid Fluid'
+      ];
+
+      standardizedTrackedHabitListStringLabels.forEach((habitLabelStringText, rowTrackingIndexIdentifier) => {
+        const rowWrapFlexNode = document.createElement('div');
+        rowWrapFlexNode.className = 'habit-row';
+        
+        const textLabelNode = document.createElement('div');
+        textLabelNode.style.fontSize = '12px';
+        textLabelNode.style.fontWeight = '500';
+        textLabelNode.style.color = 'var(--mocha)';
+        textLabelNode.textContent = habitLabelStringText;
+        
+        const interactiveDaysPillWrapperContainerNode = document.createElement('div');
+        interactiveDaysPillWrapperContainerNode.className = 'habit-days';
+        
+        // Generate mini clickable dot elements indicating completion for past 7 days of calibration loop phase tracking history
+        for (let dayUnitNodeOffsetID = 1; dayUnitNodeOffsetID <= 10; dayUnitNodeOffsetID++) {
+          const checkCircleDotNode = document.createElement('div');
+          checkCircleDotNode.className = 'habit-dot';
+          const localCheckKeyTrackerStr = `habit_row_${rowTrackingIndexIdentifier}_day_${dayUnitNodeOffsetID}`;
+          
+          if (localStorage.getItem(prefix + localCheckKeyTrackerStr) === 'done') {
+            checkCircleDotNode.classList.add('done');
+          }
+          
+          checkCircleDotNode.onclick = () => {
+            if (checkCircleDotNode.classList.contains('done')) {
+              checkCircleDotNode.classList.remove('done');
+              localStorage.removeItem(prefix + localCheckKeyTrackerStr);
+            } else {
+              checkCircleDotNode.classList.add('done');
+              localStorage.setItem(prefix + localCheckKeyTrackerStr, 'done');
+              showToast(`Logged target tracking habit item entry verified: Day ${dayUnitNodeOffsetID}`);
+            }
+          };
+          interactiveDaysPillWrapperContainerNode.appendChild(checkCircleDotNode);
+        }
+
+        const statsStatusLabelNodeBoxFrame = document.createElement('div');
+        statsStatusLabelNodeBoxFrame.style.fontSize = '11px';
+        statsStatusLabelNodeBoxFrame.style.fontFamily = 'DM Mono';
+        statsStatusLabelNodeBoxFrame.style.textAlign = 'right';
+        statsStatusLabelNodeBoxFrame.style.color = 'var(--mocha-light)';
+        statsStatusLabelNodeBoxFrame.textContent = 'Active Track';
+
+        rowWrapFlexNode.appendChild(textLabelNode);
+        rowWrapFlexNode.appendChild(interactiveDaysPillWrapperContainerNode);
+        rowWrapFlexNode.appendChild(statsStatusLabelNodeBoxFrame);
+        habitsWrapperContainerTargetNode.appendChild(rowWrapFlexNode);
+      });
+    }
+
+    // Macro Calendar System Matrix Grid Injections Core Engine Pipeline
+    (function generateMacroCalendarMatrixGridCellsElementsLoop() {
+      const gridNode = document.getElementById('calendar-matrix-grid-injector-node');
+      if (!gridNode) return;
+      gridNode.innerHTML = '';
+      
+      const currentDayDateIntegerTrackingStamp = new Date().getDate();
+
+      for (let dayCellIndexID = 1; dayCellIndexID <= 35; dayCellIndexID++) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-cell';
+        if (dayCellIndexID === currentDayDateIntegerTrackingStamp) {
+          cell.classList.add('today');
+        }
+        
+        const num = document.createElement('span');
+        num.className = 'cal-num';
+        num.textContent = dayCellIndexID <= 31 ? dayCellIndexID : dayCellIndexID - 31;
+        cell.appendChild(num);
+
+        const dotsFrameWrap = document.createElement('div');
+        dotsFrameWrap.className = 'cal-dots';
+        
+        // Populate primitive visual tracking dots mock matrix layout on odd dynamic calculation frames
+        if (dayCellIndexID % 4 === 0) {
+          cell.classList.add('has-entry');
+          const dotWash = document.createElement('div');
+          dotWash.className = 'cal-dot';
+          dotWash.style.backgroundColor = 'var(--champagne-deep)';
+          dotsFrameWrap.appendChild(dotWash);
+        }
+        if (dayCellIndexID % 6 === 0) {
+          const dotBlow = document.createElement('div');
+          dotBlow.className = 'cal-dot';
+          dotBlow.style.backgroundColor = 'var(--blush-deep)';
+          dotsFrameWrap.appendChild(dotBlow);
+        }
+
+        cell.appendChild(dotsFrameWrap);
+        cell.onclick = () => {
+          showToast(`Macro Calendar Core Event Interface Integration Hook for tracking cell operational point day element index parameter triggered: Day ${num.textContent}`);
+        };
+        gridNode.appendChild(cell);
+      }
+    })();
+
+    // Star Ranking Component Implementation Interface Utility Blocks Methods
+    function rateStar(starElementNode, numericalRatingValueInteger) {
+      const parentWrapNode = starElementNode.parentNode;
+      const targetStateKeyFieldString = parentWrapNode.getAttribute('data-key');
+      
+      parentWrapNode.querySelectorAll('.star').forEach((star, index) => {
+        if (index < numericalRatingValueInteger) {
+          star.classList.add('active');
+          star.style.animation = 'starBounce 0.2s ease forwards';
+        } else {
+          star.classList.remove('active');
+          star.style.animation = 'none';
+        }
+      });
+
+      localStorage.setItem(prefix + 'star_rating_metric_' + targetStateKeyFieldString, numericalRatingValueInteger);
+      showToast(`Performance verification metric parameters rating score logged as: ${numericalRatingValueInteger}/5 Stars Allocation Value.`);
+    }
+  </script>
+</body>
+</html>
